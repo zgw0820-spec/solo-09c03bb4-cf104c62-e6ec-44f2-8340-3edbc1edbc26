@@ -14,8 +14,17 @@ B=备用新路）和一个边缘节点；网页可选源、打开边缘 M3U8、�
 - 切换成功时，新源首段边缘序号 = 清单末段序号 + 1（紧接），并在清单中其前一行
   写入 `#EXT-X-DISCONTINUITY`；边缘 `MEDIA-SEQUENCE` 与 `edge_seq` 全局连续递增。
 - 每个已发布分片有固定地址 `/edge/seg/<edge_seq>.ts`，内容一次写入后不再改变
-  （内存 + 磁盘双份，`ETag`/`Cache-Control: immutable`），重复下载哈希一致。
-- 边缘清单**只保留最近三段**；但所有已发布分片在原源离线/停服后仍可从边缘下载。
+  （`ETag`/`Cache-Control: immutable`），重复下载哈希一致。
+- 边缘清单**只保留最近三段**；片段一退窗即进入归档：按边缘发布顺序**每 8 段共用
+  一个归档数据文件**（`EDGE_ARCHIVE_DIR/archive-00000001.ear`…，定长头+负载+索引的
+  自定义容器）。**暂停出片时不足一组也先落盘，恢复出片后用同一文件补齐到 8 段**；
+  归档成功后释放该段的常驻媒体字节并删除独立 TS 文件。
+- 归档前后同一链接取回的字节与 `ETag` 完全一致；从归档取单段只 seek 到该段偏移、
+  只读该段长度（响应头 `X-Edge-Storage` 标明 `memory`/`loose`/`archive:<file>`）。
+  归档写盘失败时，先前已归档的段仍可取，未归档成功的段继续用原字节供片，写入
+  恢复后按退避自动补归档（可用 `POST /api/debug/archive-fault` 演练）。
+- 值班页新增归档面板与 `/api/archive`：显示归档数据文件数、已归档段/字节、常驻
+  内存、写失败状态，并按边缘序号枚举下载全部旧片；边缘重启后从持久卷扫描恢复。
 - 新源缺段（停出片、延迟过大）或取片失败（断线 503/连接失败）时，本次切换自动
   放弃、**沿用旧路**，旧路边界段照常发布；失败原因（含需要的节目时间、新源近期
   PDT、底层错误）通过 `/api/state` 与网页红色横幅/事件日志展示。
@@ -30,12 +39,15 @@ B=备用新路）和一个边缘节点；网页可选源、打开边缘 M3U8、�
 ┌──────────────────────────── Edge (FastAPI + uvicorn) ───────────────────────────┐
 │  static/index.html + app.js + styles.css + vendor/hls.min.js                    │
 │  /edge/playlist.m3u8        最近三段滑窗（MEDIA-SEQUENCE=最早段 edge_seq）        │
-│  /edge/seg/<n>.ts           固定地址、固定内容（内存 + /data/segments 落盘）       │
+│  /edge/seg/<n>.ts           固定地址、固定内容（窗口段内存；退窗段归档单段定长读） │
 │  /edge/download/<n>        attachment 下载                                       │
-│  /api/state                边缘状态机 + 双源统计 + 控制面缓存                      │
+│  /api/state                边缘状态机 + 归档统计 + 双源统计 + 控制面缓存           │
+│  /api/archive              归档数据文件清单与全部旧片（按边缘序号下载）            │
+│  /api/debug/archive-fault  演练：注入/解除归档写盘故障                            │
 │  /api/switch/prepare|commit|cancel   两阶段切换                                  │
 │  /api/control/<sid>/<act>   同源代理源站控制（produce/latency/disconnect/reset）  │
 │  引擎 tick(0.25s)：拉活动源清单→取 cursor+1 分片→发布；commit 时边界对齐切换      │
+│  归档维护：退窗段 8 段一组写 archive/*.ear（暂停先落不足组、恢复补齐、失败退避）   │
 └───────┬───────────────────────────────────────────────┬──────────────────────────┘
         │ http://source-a:8000                         │ http://source-b:8000
         ▼                                                ▼
@@ -113,7 +125,10 @@ python3 -m venv .venv            # 或: uv venv .venv --python /usr/bin/python3
 .venv/bin/pip install -r edge/requirements.txt
 .venv/bin/pip install imageio-ffmpeg   # 可选：提供带 libx264 的静态 ffmpeg
 bash scripts/run-native.sh       # 启动 18081/18082/8080 三进程并健康检查
-.venv/bin/python scripts/smoke_test.py # 74 项端到端断言
+.venv/bin/python -I scripts/archive_unit_test.py       # 归档格式 48 项单测
+.venv/bin/python -I scripts/smoke_test.py              # 切流 74 项端到端断言
+.venv/bin/python -I scripts/archive_e2e_test.py        # 归档 54 项端到端（暂停补齐/写失败续归档/重启恢复）
+.venv/bin/python -I scripts/archive_crosssource_test.py  # 跨源旧片下载 12 项
 bash scripts/stop-native.sh
 ```
 
@@ -127,7 +142,9 @@ bash scripts/stop-native.sh
 | GET | `/edge/playlist.m3u8` | 边缘最近三段清单 |
 | GET | `/edge/seg/{n}.ts[?dl=1]` | 固定分片地址（不可变缓存） |
 | GET | `/edge/download/{n}` | 附件下载 |
-| GET | `/api/state` | 边缘状态机/窗口/事件/双源统计与控制态 |
+| GET | `/api/state` | 边缘状态机/窗口/事件/归档统计/双源统计与控制态 |
+| GET | `/api/archive` | 归档数据文件清单（文件数、每组段范围）、全部旧片索引、常驻内存与写失败状态 |
+| POST | `/api/debug/archive-fault` | `{"enabled":bool}` 演练用：模拟归档磁盘写失败/恢复 |
 | POST | `/api/switch/prepare` | `{"target":"a\|b"}` 进入准备并预检 |
 | POST | `/api/switch/commit` | 排队到下一个分片边界执行 |
 | POST | `/api/switch/cancel` | 取消准备 |
@@ -146,16 +163,34 @@ bash scripts/stop-native.sh
 | `FFMPEG_BIN` | `ffmpeg` | ffmpeg 可执行文件 |
 | `SWITCH_BOUNDARY_GRACE` | `1.8` | 边界处等待目标源同槽位分片的宽限秒数 |
 | `INITIAL_SOURCE` | `a` | 边缘启动时的活动源 |
-| `EDGE_DATA_DIR` | `/tmp/edge-segments`（镜像 `/data/segments`） | 边缘分片落盘目录 |
+| `EDGE_DATA_DIR` | `/tmp/edge-segments`（镜像 `/data/segments`） | 边缘窗口分片独立 TS 落盘目录 |
+| `EDGE_ARCHIVE_DIR` | `$EDGE_DATA_DIR/archive`（镜像 `/data/segments/archive`） | 退窗分片归档组合数据文件目录 |
+| `ARCHIVE_GROUP_SIZE` | `8` | 每个归档数据文件共用的段数（按边缘发布顺序分组） |
 
 ## 目录
 
 ```
 docker-compose.yml        三服务编排（双源 + 边缘 + 持久卷）
 source/                   源站：server.py（FastAPI 控制+HLS）、media.py（分片生成）、Dockerfile
-edge/                     边缘：app/main.py（路由/代理）、engine.py（切流状态机）、
+edge/                     边缘：app/main.py（路由/代理）、app/engine.py（切流状态机+归档调度）、
+                          app/archive.py（8 段一组的归档容器格式/原子写/单段定长读/启动恢复）、
                           app/playlist.py（M3U8 解析/渲染）、app/static/（网页+hls.js）、Dockerfile
-scripts/                  run-native.sh / stop-native.sh / smoke_test.py（74 项验收）
-docs/evidence/            最近一次 74/74 冒烟输出、结果 JSON 与切换清单证据
+scripts/                  run-native.sh / stop-native.sh、smoke_test.py（切流 74 项验收）、
+                          archive_unit_test.py（归档格式 48 项单测）、
+                          archive_e2e_test.py（归档端到端 53 项验收）
+docs/evidence/            最近一次验收输出与结果 JSON 证据
 REPORT.md                 实现内容、实测结果与未完成项
+```
+
+### 归档演练（值班页可直接看，也可 curl）
+
+```bash
+# 查看归档数据文件数与旧片清单
+curl -s localhost:8080/api/archive | python3 -m json.tool
+# 模拟归档磁盘写失败：观察旧片仍可下载、新退窗段继续用原字节供片
+curl -X POST localhost:8080/api/debug/archive-fault -H 'Content-Type: application/json' -d '{"enabled":true}'
+# 恢复写入：未归档段自动补归档
+curl -X POST localhost:8080/api/debug/archive-fault -H 'Content-Type: application/json' -d '{"enabled":false}'
+# 按边缘序号下载已归档旧片（与归档前同链接、同字节、同 ETag）
+curl -O localhost:8080/edge/download/1
 ```

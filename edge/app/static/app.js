@@ -3,9 +3,12 @@
 
 const POLL_MS = 1000;
 const PLAYLIST_TEXT_MS = 1500;
+const ARCHIVE_POLL_MS = 2000;
+const ARCHIVE_TABLE_MAX = 200;
 
 const state = {
   data: null,
+  archive: null,
   selectedTarget: null,
   lastActive: null,
   playerReady: false,
@@ -370,6 +373,14 @@ function renderEventLog(events) {
       case "switch_cancel": text = `取消准备（目标 ${(e.target || "").toUpperCase()}），在播 ${(e.active || "").toUpperCase()}`; break;
       case "segment_fetch_failed": text = `取片失败 源${(e.source || "").toUpperCase()} seq=${e.source_seq}：${e.error}`; break;
       case "engine_start": text = `边缘引擎启动，初始源 ${(e.active || "").toUpperCase()}`; break;
+      case "archive_flush":
+        text = `归档组 #${e.group} → ${e.file}：${(e.segments || []).length} 段${e.partial ? "（暂停出片，不足组先落盘）" : ""}，释放独立 TS ${e.freed_files} 个${e.resumed_after_failure ? "（写盘恢复后续归档）" : ""}`;
+        break;
+      case "archive_write_failed":
+        text = `⛔ 归档写盘失败（组 #${e.group}）：${e.error}；原字节继续供片，${e.retry_in_seconds}s 后重试`;
+        break;
+      case "archive_recovered": text = `启动恢复归档分片 ${e.segments} 个（已知共 ${e.total_known} 段）`; break;
+      case "archive_fault_toggle": text = e.enabled ? "演练：归档磁盘故障注入已打开（写入将失败）" : "演练：归档磁盘故障注入已关闭（恢复写入）"; break;
       default: text = `${e.kind} ${JSON.stringify(e).slice(0, 160)}`;
     }
     return `<li class="${cls}"><span class="ev-time">${escapeHtml(t)}</span>${escapeHtml(text)}</li>`;
@@ -443,6 +454,69 @@ async function refreshPlaylistText() {
 }
 
 // ---------------------------------------------------------------------------
+// 归档面板（独立 2s 轮询 /api/archive）
+// ---------------------------------------------------------------------------
+function archiveGroupLabel(seg) {
+  if (seg.archive_group === null || seg.archive_group === undefined) return "—";
+  return `archive-${String(seg.archive_group + 1).padStart(8, "0")}.ear`;
+}
+
+function renderArchivePanel(data) {
+  state.archive = data;
+  const summary = $("archive-summary");
+  const faultBadge = data.fault_injection ? ' <span class="arch-fault">● 写盘故障注入中</span>' : "";
+  summary.innerHTML = `
+    <div class="arch-stat-grid">
+      <div class="stat"><div class="k">归档数据文件数</div><div class="v">${data.data_file_count}</div></div>
+      <div class="stat"><div class="k">已归档分片</div><div class="v">${data.archived_count}</div></div>
+      <div class="stat"><div class="k">归档字节</div><div class="v">${data.archived_bytes_human}</div></div>
+      <div class="stat"><div class="k">常驻内存分片/字节</div><div class="v">${data.resident_segments} / ${data.resident_bytes_human}</div></div>
+      <div class="stat"><div class="k">写盘失败次数</div><div class="v">${data.write_failures}</div></div>
+      <div class="stat"><div class="k">每组段数</div><div class="v">${data.group_size}</div></div>
+    </div>${faultBadge}`;
+
+  const errBox = $("archive-error");
+  if (data.last_error) {
+    errBox.hidden = false;
+    errBox.innerHTML = `<div class="reason">⛔ 归档写入失败：组 #${data.last_error.group}（段 ${(data.last_error.segments || []).join(", ")}）</div>` +
+      `<div>时间 ${data.last_error.at} · ${escapeHtml(data.last_error.error)}</div>` +
+      `<div>先前已归档分片仍可下载；未归档成功的分片继续用原字节供片，写入恢复后自动补归档。</div>`;
+  } else {
+    errBox.hidden = true;
+  }
+
+  const tbody = $("archive-tbody");
+  const segs = [...(data.archived_segments || [])].reverse().slice(0, ARCHIVE_TABLE_MAX);
+  if (!segs.length) {
+    tbody.innerHTML = `<tr><td colspan="7" class="muted" style="padding:12px;text-align:center">尚无退窗归档分片（直播清单最近三段之外的旧片会在退窗后进入归档）</td></tr>`;
+    return;
+  }
+  tbody.innerHTML = segs.map((s) => `
+    <tr>
+      <td class="mono"><b>#${s.edge_seq}</b></td>
+      <td class="mono" title="组 #${s.archive_group}">${archiveGroupLabel(s)}</td>
+      <td><span class="src-pill ${s.source_id}">${(s.source_id || "?").toUpperCase()}</span></td>
+      <td class="mono">${s.source_seq || "—"}</td>
+      <td class="mono">${fmtPdt(s.pdt)}</td>
+      <td class="mono">${s.size_human}</td>
+      <td class="row-actions">
+        <a class="btn btn-small" href="${s.url}" target="_blank" rel="noopener">打开</a>
+        <a class="btn btn-small btn-ghost" href="${s.download_url}">下载</a>
+      </td>
+    </tr>`).join("");
+}
+
+async function refreshArchive() {
+  try {
+    const data = await api("/api/archive");
+    renderArchivePanel(data);
+  } catch (e) {
+    const summary = $("archive-summary");
+    if (summary) summary.textContent = `归档状态获取失败：${e.message}`;
+  }
+}
+
+// ---------------------------------------------------------------------------
 // 总渲染与轮询
 // ---------------------------------------------------------------------------
 function renderAll(data) {
@@ -505,3 +579,5 @@ refresh();
 setInterval(refresh, POLL_MS);
 refreshPlaylistText();
 setInterval(refreshPlaylistText, PLAYLIST_TEXT_MS);
+refreshArchive();
+setInterval(refreshArchive, ARCHIVE_POLL_MS);

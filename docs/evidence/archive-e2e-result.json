@@ -1,0 +1,286 @@
+{
+  "started_at": "2026-12-07T01:57:32",
+  "duration_seconds": 58.5,
+  "total": 54,
+  "passed": 54,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "/api/state 含 archive 块",
+      "ok": true,
+      "detail": "{\"group_size\": 8, \"data_file_count\": 0, \"archived_count\": 0, \"archived_bytes\": 0, \"archived_bytes_human\": \"0 B\", \"resident_segments\": 1, \"resident_bytes\": 78772, \"resident_bytes_human\": \"76.93 KB\", \"write_failures\": 0, \"fault_injection\": false, \"last_error\": null}"
+    },
+    {
+      "name": "/api/archive 返回数据文件数与旧片清单",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "基线分片 #1 可下载",
+      "ok": true,
+      "detail": "200"
+    },
+    {
+      "name": "基线分片 #2 可下载",
+      "ok": true,
+      "detail": "200"
+    },
+    {
+      "name": "基线分片 #3 可下载",
+      "ok": true,
+      "detail": "200"
+    },
+    {
+      "name": "退窗后产生归档数据文件，文件数≥1",
+      "ok": true,
+      "detail": "1 个: ['archive-00000001.ear']"
+    },
+    {
+      "name": "第 1 个归档文件恰好包含 8 段（1..8）",
+      "ok": true,
+      "detail": "{\"group\": 0, \"file\": \"archive-00000001.ear\", \"segment_count\": 8, \"size_bytes\": 631488, \"first_edge_seq\": 1, \"last_edge_seq\": 8, \"mtime\": \"2026-12-07T01:56:52\"}"
+    },
+    {
+      "name": "归档目录在数据卷的 archive/ 子目录",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "已归档段的独立 TS 文件已删除（1..8 不在落盘目录）",
+      "ok": true,
+      "detail": "剩余独立TS=['000009.ts', '000010.ts', '000011.ts', '000012.ts']"
+    },
+    {
+      "name": "已归档段全部释放出常驻内存（resident=未归档段总数）",
+      "ok": true,
+      "detail": "resident=4 未归档=4"
+    },
+    {
+      "name": "常驻内存有界（≤ 窗口 + 组大小），不随直播时长线性增长",
+      "ok": true,
+      "detail": "resident=4 上限=11"
+    },
+    {
+      "name": "归档段计数=8 且归档字节>0",
+      "ok": true,
+      "detail": "count=8 bytes=615.41 KB"
+    },
+    {
+      "name": "归档后 #1 原链接字节不变",
+      "ok": true,
+      "detail": "HTTP 200"
+    },
+    {
+      "name": "归档后 #1 ETag 不变",
+      "ok": true,
+      "detail": "\"a78843ec7449770ed685b327d7485c27742b01b117381de01fc8c883b6826022\""
+    },
+    {
+      "name": "#1 现由归档组文件提供（X-Edge-Storage=archive:）",
+      "ok": true,
+      "detail": "archive:archive-00000001.ear"
+    },
+    {
+      "name": "#1 不可变缓存头保留",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "归档后 #2 原链接字节不变",
+      "ok": true,
+      "detail": "HTTP 200"
+    },
+    {
+      "name": "归档后 #2 ETag 不变",
+      "ok": true,
+      "detail": "\"357140e0baf5b2313fa4de0274067d93d4ca5fb09ba60a3a32426cd0e003ffc1\""
+    },
+    {
+      "name": "#2 现由归档组文件提供（X-Edge-Storage=archive:）",
+      "ok": true,
+      "detail": "archive:archive-00000001.ear"
+    },
+    {
+      "name": "#2 不可变缓存头保留",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "下载端点 /edge/download/1 从归档取回且字节一致",
+      "ok": true,
+      "detail": "archive:archive-00000001.ear"
+    },
+    {
+      "name": "直播清单仍为最近三段",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "窗口最新段 #12 仍由内存提供",
+      "ok": true,
+      "detail": "memory"
+    },
+    {
+      "name": "清单只列最近三段且地址不变",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "暂停源 A 出片",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "暂停期第二组以不足组落盘（段数 1..7）",
+      "ok": true,
+      "detail": "{\"group\": 1, \"file\": \"archive-00000002.ear\", \"segment_count\": 5, \"size_bytes\": 394692, \"first_edge_seq\": 9, \"last_edge_seq\": 13, \"mtime\": \"2026-12-07T01:56:57\"}"
+    },
+    {
+      "name": "暂停期归档段 #9 立即可下载且来自归档",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "恢复源 A 出片",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "恢复后第二组在同一文件补齐到 8 段（9..16）",
+      "ok": true,
+      "detail": "{\"group\": 1, \"file\": \"archive-00000002.ear\", \"segment_count\": 8, \"size_bytes\": 631488, \"first_edge_seq\": 9, \"last_edge_seq\": 16, \"mtime\": \"2026-12-07T01:57:04\"}"
+    },
+    {
+      "name": "补齐重写后暂停期旧段字节/链接不变",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "归档数据文件数=2（每组一个，补齐不新增文件）",
+      "ok": true,
+      "detail": "['archive-00000001.ear', 'archive-00000002.ear']"
+    },
+    {
+      "name": "打开归档写盘故障注入",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "故障期记录写失败次数与 last_error",
+      "ok": true,
+      "detail": "failures=1"
+    },
+    {
+      "name": "故障期归档文件数不增加（无半文件）",
+      "ok": true,
+      "detail": "2"
+    },
+    {
+      "name": "故障期无 tmp/半归档文件残留",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "写失败期间先前归档段 #1 仍可下载且字节不变",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "未归档段继续常驻供片（resident 数增长/不为零）",
+      "ok": true,
+      "detail": "11"
+    },
+    {
+      "name": "故障持续期写失败可重复发生（重试机制生效）",
+      "ok": true,
+      "detail": "failures=3"
+    },
+    {
+      "name": "故障期未归档段 #28 持续供片且重复下载一致",
+      "ok": true,
+      "detail": "memory"
+    },
+    {
+      "name": "关闭故障注入，恢复归档写入",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "恢复后 last_error 已清除",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "恢复后补归档成功（归档段数增长）",
+      "ok": true,
+      "detail": "16 -> 24"
+    },
+    {
+      "name": "恢复后事件日志含补归档/失败记录",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "补归档后 #28 字节不变（段仍在窗口，内存供片）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "值班 API 显示归档数据文件数",
+      "ok": true,
+      "detail": "3"
+    },
+    {
+      "name": "旧片清单可按边缘序号枚举下载",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "按边缘序号下载最旧片 #1",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "不存在的边缘序号返回 404",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "定位到原生 edge(uvicorn) 进程",
+      "ok": true,
+      "detail": "84104"
+    },
+    {
+      "name": "重启后归档数据文件数保持不变",
+      "ok": true,
+      "detail": "3 -> 3"
+    },
+    {
+      "name": "重启后归档段全部恢复且 sha256 不变",
+      "ok": true,
+      "detail": "校验 5 段"
+    },
+    {
+      "name": "重启后旧片 #1 原链接可下载、字节与 ETag 不变",
+      "ok": true,
+      "detail": "archive:archive-00000001.ear"
+    },
+    {
+      "name": "重启后直播清单恢复最近三段",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "重启事件含 archive_recovered",
+      "ok": true,
+      "detail": ""
+    }
+  ],
+  "final_archive": {
+    "data_file_count": 3,
+    "archived_count": 24,
+    "archived_bytes": 1890528,
+    "resident_segments": 7,
+    "write_failures": 0
+  }
+}

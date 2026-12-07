@@ -10,6 +10,7 @@
 
 from __future__ import annotations
 
+import asyncio
 import logging
 import os
 from contextlib import asynccontextmanager
@@ -92,24 +93,25 @@ async def edge_playlist() -> PlainTextResponse:
     )
 
 
-def _segment_response(edge_seq: int, download: bool) -> Response:
-    found = engine().get_segment(edge_seq)
+def _segment_response(edge_seq: int, download: bool, found) -> Response:
     if found is None:
         return JSONResponse(
             status_code=404,
             content={"ok": False, "error": "edge_segment_not_found", "edge_seq": edge_seq},
         )
-    seg, data = found
+    seg, data, storage = found
     headers = {
         "Content-Type": "video/mp2t",
         "ETag": f'"{seg.sha256}"',
-        # 地址与内容永久固定：允许激进缓存
+        # 地址与内容永久固定：允许激进缓存；归档前后 ETag 与字节完全一致
         "Cache-Control": "public, max-age=31536000, immutable",
         "X-Edge-Seq": str(seg.edge_seq),
         "X-Source-Id": seg.source_id,
         "X-Source-Seq": str(seg.source_seq),
         "X-Program-Time": seg.pdt,
         "X-Content-Sha256": seg.sha256,
+        # 值班排查用：该段本次由内存/独立TS/归档组文件中的哪一处提供
+        "X-Edge-Storage": storage,
     }
     if download:
         headers["Content-Disposition"] = (
@@ -120,12 +122,15 @@ def _segment_response(edge_seq: int, download: bool) -> Response:
 
 @app.get("/edge/seg/{edge_seq}.ts")
 async def edge_segment(edge_seq: int, dl: int = 0) -> Response:
-    return _segment_response(edge_seq, download=bool(dl))
+    # 归档读取含 seek/定长 read，放线程池避免阻塞事件循环
+    found = await asyncio.to_thread(engine().get_segment, edge_seq)
+    return _segment_response(edge_seq, download=bool(dl), found=found)
 
 
 @app.get("/edge/download/{edge_seq}")
 async def edge_download(edge_seq: int) -> Response:
-    return _segment_response(edge_seq, download=True)
+    found = await asyncio.to_thread(engine().get_segment, edge_seq)
+    return _segment_response(edge_seq, download=True, found=found)
 
 
 # ---------------------------------------------------------------------------
@@ -203,6 +208,31 @@ async def source_playlist_proxy(sid: str) -> Response:
         return JSONResponse(status_code=502, content={"ok": False, "error": str(exc)})
     return PlainTextResponse(text, status_code=status, media_type="application/vnd.apple.mpegurl",
                              headers={"Cache-Control": "no-cache"})
+
+
+# ---------------------------------------------------------------------------
+# 归档（退窗分片按边缘发布顺序 8 段一组的组合数据文件）
+# ---------------------------------------------------------------------------
+
+@app.get("/api/archive")
+async def archive_catalog() -> dict[str, Any]:
+    """归档总览：数据文件数、已归档段、常驻内存、写失败与全部旧片清单。"""
+    return engine().archive_catalog()
+
+
+class ArchiveFaultIn(BaseModel):
+    enabled: bool
+
+
+@app.post("/api/debug/archive-fault")
+async def archive_fault_injection(body: ArchiveFaultIn) -> dict[str, Any]:
+    """演练用：打开后归档组写入一律抛 OSError，模拟磁盘写失败；关闭即恢复写入。"""
+    engine().archive.fault_injection = bool(body.enabled)
+    if not body.enabled:
+        # 恢复写入：解除退避，下一 tick 立即补归档
+        engine()._archive_retry_at_mono = 0.0
+    engine()._event("archive_fault_toggle", enabled=bool(body.enabled))
+    return {"ok": True, "fault_injection": engine().archive.fault_injection}
 
 
 if __name__ == "__main__":

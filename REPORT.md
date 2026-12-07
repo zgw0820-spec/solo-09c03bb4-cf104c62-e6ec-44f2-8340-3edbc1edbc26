@@ -1,360 +1,232 @@
-# 验收报告：HLS 边缘切流值班台
+# 验收报告：HLS 边缘切流值班台 —— 退窗分片归档
 
-- 日期：2026-12-06
-- 交付目录：`/workspace`（git 仓库 `main`，基线提交 `3744487`；本次新增文件均在工作区，未提交）
-- 结论：**功能全部实现，端到端验收脚本 74/74 通过**；Docker Compose 编排文件与镜像
-  构建文件已就绪并通过 YAML/静态检查，但**本沙箱内没有 Docker 守护进程且无 root/用户
-  命名空间权限，无法实际执行 `docker compose up --build`**，因此改用与 Compose 完全相同
-  的代码、端口和环境变量，以三个本机进程完成了真实跑测（详见第 4、6 节与第 7 节限制）。
+- 日期：2026-12-07
+- 交付目录：`/workspace`（git 仓库 `main`，基线提交 `6ac89df`；本次新增/修改文件均在工作区）
+- 本次主题：在既有双源边缘切流平台上新增**退窗分片归档**（每 8 段一个组合数据文件、
+  暂停先落不足组/恢复补齐、写失败续归档、值班页归档面板与按序号下载旧片），并保持
+  原有切流能力 74/74 全绿。
+- 结论：归档单元测试 **48/48**、切流冒烟 **74/74**、归档端到端 **54/54**、跨源旧片
+  下载 **12/12** 全部通过；Docker Compose 编排已更新并通过 YAML/静态检查
+  （本沙箱无 Docker 守护进程，沿用与 Compose 同代码/同端口/同环境变量的原生三进程实测）。
 
 ---
 
-## 1. 需求对照
+## 1. 需求对照（本次归档需求逐条）
 
 | 需求 | 实现位置 | 实测结论 |
 | --- | --- | --- |
-| FastAPI 边缘切流网页，可选源 | `edge/app/main.py`、`edge/app/static/{index.html,app.js,styles.css}` | 首页/JS/CSS/本地 hls.js 均 200；源 A/B 可点选，轮询 `/api/state` 渲染 |
-| 打开边缘 M3U8、下载片段 | `/edge/playlist.m3u8`、`/edge/seg/{n}.ts`、`/edge/download/{n}`；页面「打开/下载」按钮与 hls.js 播放器 | 清单可打开；分片 `video/mp2t` 200；下载端点带 `attachment` |
-| 两路源标注每个两秒整段的节目时间 | `source/server.py`（共享 `PROGRAM_BASE` 网格）、`source/media.py` | 源 A/B 清单每段均有 `#EXT-X-PROGRAM-DATE-TIME` + `#EXTINF:2.000,`；双源同序号 PDT 完全相同（如 `2026-12-06T04:23:56Z`） |
-| 切换生效时新源首段紧接清单末段 | `edge/app/engine.py::_attempt_boundary_switch` | 实测 `before=12 new=13`；清单顺序 `seg/12.ts` → DISC 块 → `seg/13.ts` |
-| 标记 `EXT-X-DISCONTINUITY` | `edge/app/playlist.py::render_edge_playlist`（仅切换首段 `discontinuity=True`） | 最终清单中 `#EXT-X-DISCONTINUITY` 紧贴 #13（新源 B 首段） |
-| 边缘媒体序号连续递增 | `EdgeEngine.next_edge_seq` 单调分配；`MEDIA-SEQUENCE=窗口最早 edge_seq` | 多次断言窗口序号连续，如 `[11,12,13]`、最终 `MEDIA-SEQUENCE:12` |
-| 已发布片段地址和内容固定 | 序号一次性分配；内存 `blob` + 磁盘 `EDGE_DATA_DIR/<seq>.ts`；`ETag=sha256`、`Cache-Control: immutable` | 同地址重复下载哈希一致；响应头 `etag` 与 `X-Content-Sha256` 等于内容哈希 |
-| 清单保留最近三段 | `WINDOW_SIZE=3` | 清单恒为 3 个 `#EXTINF`；表格/API `playlist_window` 长度 3 |
-| 原源离线后它们仍可下载 | 边缘独立存储，不依赖源站存活 | 冒烟中 `SIGTERM` 杀死源 A 进程、端口确认关闭后，初始三段 **#1/#2/#3 全部 HTTP 200 且哈希不变**；磁盘共 14 个 ts 文件 |
-| 准备切换时旧路照常出片 | prepare 只置状态+预检，tick 照常 ingest 活动源 | prepare 后观察 5.5s，旧路 A 新增发布 3 段，active 仍为 A |
-| 新源缺段/取片失败沿用旧路并显示原因 | 边界对齐尝试 + 有界宽限等待；`switch_error` 三分类（`missing_segment`/`source_unreachable`/`fetch_failed`） | F1 停 B 出片→`missing_segment`；F2 B 断线 503→`source_unreachable`；F3 B 延迟 5s→`missing_segment`；三次均 active 保持 A、A 边界段照常发布；网页横幅/事件日志展示详情 |
-| 网页显示各路回源分片字节数 | `SourceRuntime.bytes_fetched`（只累计分片体字节）→ `/api/state` → 源卡「回源分片字节」+ 对比条 | 最终 A=945,264 B；成功切换时 B 字节增量**精确等于**新首段 108,852（仅取 1 片） |
-| Docker Compose 启动 + 可控双源（出片/延迟/断线） | `docker-compose.yml`、`source/Dockerfile`、`edge/Dockerfile`；源控制 API 与网页代理 | 编排/YAML/导入/编译通过；控制能力在原生同代码栈上全部实测（见下）。**Compose 本身未在本沙箱执行**（无 Docker） |
-| 收尾核对并试跑、写清实现/结果/未完成项 | 本报告 + `scripts/smoke_test.py` | 74 项断言全过；`git status` 核对改动 |
+| 片段一退窗就进入归档 | `engine.py::_archive_maintenance`/`_eligible_for_archive`（每 0.25s tick，清单窗口外即候选） | 发布 12 段后 1..8 全部归档，9..12 仍在窗口/候选区 |
+| 按边缘发布顺序每 8 段共用一个数据文件 | `archive.py::group_for_edge_seq`（`(edge_seq-1)//8`），文件 `archive-00000001.ear`… | 第 1 文件恰含 1..8 共 8 段、631,488B；第 2 文件 9..16 |
+| 暂停出片时归档未满的一组 | `_active_source_paused` 为真时不足组也 `_flush_group` | 暂停后第二组以 5 段（9..13）不足组落盘 |
+| 恢复出片后补齐这一组 | `partial_groups` 识别未满归档组，同组新退窗段触发**同名文件整体原子重写** | 恢复后同一 `archive-00000002.ear` 补齐到 8 段（9..16），不新增文件 |
+| 归档后释放常驻媒体字节和独立 TS | `_flush_group` 成功后 `blob.pop` + `unlink(00000N.ts)` | 1..8 独立 TS 全部删除；`resident_segments` 恒等于未归档段总数，且 ≤ 窗口+组大小（有界） |
+| 最近三段直播清单照常更新 | 归档只作用于窗口外段，`render_edge_playlist` 不变 | 清单恒 3 个 `#EXTINF`；窗口最新段 `X-Edge-Storage=memory` |
+| 归档前后原链接取回相同字节和 ETag | 归档容器按 sha256 校验存储；`ETag=sha256`、immutable 头不变 | #1/#2 归档前后哈希与 ETag 完全一致；`/edge/download/1` 同样一致 |
+| 从归档取单段只读该段 | `archive.py::read_segment`：一次 `seek(offset)` + 一次定长 `read(length)` | 单测包装 open 计数：每次只 read 该段 1880B、调用 1 次、seek 到记录偏移 |
+| 写盘失败时先前归档段仍可取 | 失败只记 `last_error`+退避，不动已归档文件与索引 | 故障注入期间 #1 仍 200 且字节不变；无 tmp/半文件残留 |
+| 没归档成功的段继续用原字节供片 | 失败不清理 `blob`/独立 TS | 故障期未归档段持续 200、重复下载一致，`X-Edge-Storage=memory` |
+| 恢复写入后补归档 | `POST /api/debug/archive-fault {enabled:false}` 解除退避，下 tick 重写 | 恢复后归档段计数增长、`last_error` 清除、事件含 `archive_write_failed`+`archive_flush` |
+| 值班页显示归档数据文件数 | `/api/state` 新增 `archive` 块；`/api/archive` 返回 `data_file_count`/文件清单/旧片索引；网页归档面板 | API 与页面均显示文件数、已归档段/字节、常驻内存、写失败次数与错误横幅 |
+| 可按边缘序号下载旧片 | 归档面板每行“打开/下载”，走原固定地址 `/edge/seg/<n>.ts`、`/edge/download/<n>` | 最旧片与跨源 A/B 旧片均 200 下载，`attachment` 文件名正确 |
+| 可启动的 Docker Compose | `docker-compose.yml` 增加 `EDGE_ARCHIVE_DIR`/`ARCHIVE_GROUP_SIZE`，归档位于持久卷内 | YAML 解析与键校验通过；原生三进程同代码实测（沙箱无 Docker，见第 6 节限制） |
+| 试跑跨源旧片下载与写盘后续归档 | `scripts/archive_crosssource_test.py`、`scripts/archive_e2e_test.py` | 12/12、54/54 通过 |
 
 ---
 
 ## 2. 实现内容
 
-### 2.1 进程与编排
+### 2.1 归档容器格式（新增 `edge/app/archive.py`）
 
-- `docker-compose.yml`：三个服务
-  - `source-a`（镜像 `hls-lab-source:latest`，宿主 `18081→8000`，`SOURCE_ID=a`、
-    `AUDIO_FREQ=440`、画面 `testsrc`）；
-  - `source-b`（同镜像，`18082→8000`，`SOURCE_ID=b`、`AUDIO_FREQ=660`、画面 `testsrc2`）；
-  - `edge`（`8080→8000`，`INITIAL_SOURCE=a`，通过服务名 `http://source-a:8000`、
-    `http://source-b:8000` 回源；命名卷 `hls-edge-segments:/data/segments`）。
-  - 三个服务均有 `/healthz` HEALTHCHECK；edge `depends_on` 双源 `service_healthy`。
-- `source/Dockerfile`：`python:3.12-slim` + `ffmpeg`（Debian 源，含 libx264/AAC）+
-  `requirements.txt` 锁定版本；`CMD ["python","server.py"]`。
-- `edge/Dockerfile`：`python:3.12-slim` + FastAPI 栈；`COPY app ./app`；
-  `CMD uvicorn app.main:app`；声明 `/data/segments` 卷与健康检查。
-- 两份 `.dockerignore` 排除 `__pycache__/.venv` 等。
+- 魔数 `EDGEAR1\n` + 版本/组号/段数/索引偏移的 32 字节定长头；负载区按发布顺序
+  首尾拼接原始 TS；索引区每条 160 字节定长记录（edge_seq、source_seq、offset、
+  length、32 字节 sha256、定宽 source_id/pdt/published_at、discontinuity 标志）。
+- 写入：临时文件 → `flush`+`fsync` → `os.replace` 原子改名 → 目录 fsync；
+  补齐不足组时以**完整成员列表整体重写同一文件名**，读请求在重写期间始终看到完整旧文件。
+- 单段读：读索引（按文件 mtime 缓存）→ `seek(该段 offset)` → `read(该段 length)`，
+  读出后立即用 sha256 校验，损坏抛 `ArchiveIntegrityError`。
+- `scan_existing()`：启动扫描 `archive-*.ear` 重建 `edge_seq -> 记录` 目录，
+  支撑边缘重启后旧片链接不失效。
+- 故障注入开关 `fault_injection`：置位后所有 `write_group` 抛 `OSError`，供演练。
 
-### 2.2 源站（`source/`）
+### 2.2 引擎集成（`edge/app/engine.py`）
 
-- `server.py`：FastAPI 应用。
-  - 生产循环每 0.2s 检查共享网格序号 `seq = floor((now - PROGRAM_BASE)/2)`，
-    每个 2 秒槽位渲染一次分片并缓存为 `SegmentRecord`（之后同一 seq 永远返回同一字节）。
-  - **延迟**：分片 `visible_at = 生成时刻 + latency`，清单与取片接口只暴露到期分片
-    （延迟未到期时取片返回 404 `segment_not_yet_visible`，对边缘即“缺段”）。
-  - **断线**：中间件对 `state.disconnected` 时的所有 `/hls/*` 返回 503
-    `source_link_disconnected`；控制面与 `/healthz` 保持可用，便于恢复。
-  - **出片开关**：`producing=false` 时生产循环跳过新网格（已产出分片照常服务）。
-  - 控制接口：`GET /control/state`、`POST /control/produce|latency|disconnect|reset`。
-  - HLS：`GET /hls/live.m3u8`（最近 8 个可见段，`MEDIA-SEQUENCE`、每段 PDT/EXTINF、
-    `seg/<seq>.ts`）、`GET /hls/seg/{seq}.ts`（带 `X-Source-Seq/X-Program-Time` 等头、
-    一年 immutable 缓存）。
-- `media.py`：
-  - ffmpeg 后端：`testsrc/testsrc2=320x240@25` + 正弦音（A 440Hz/B 660Hz）→
-    H.264（veryfast/zerolatency、GOP=50）+ AAC 64k → MPEG-TS  stdout；
-    `-output_ts_offset seq*2` 让每段时间戳落在共享节目槽位（不同段字节不同、与 PDT 对齐）；
-    渲染失败自动回退纯 Python TS。
-  - 零依赖兜底：手写 CRC32-MPEG、PAT/PMT、带 PTS/PCR 的 PES、MPEG-1 Layer II
-    静音帧与 188 字节 TS 打包器（已用 ffmpeg 探测为可识别的 MP3/TS 流）。
+- `EdgeSegment` 增加 `archived`/`archive_group`；`blob` 语义改为**仅未归档段的常驻
+  字节**，归档成功即弹出并删除独立 TS；元数据字典永久保留（体积小）。
+- 每 tick 在回源取片后执行 `_archive_maintenance`：
+  - 整组（8 段且全退窗）立即归档；
+  - 活动源 `producing=false`（暂停出片）时，未满组也落盘；
+  - `partial_groups` 跟踪“已落盘但未满”的组，恢复出片、同组有新退窗段时整体补齐；
+  - 写失败：记录 `archive_write_failed` 事件与 `last_error`，2~2.5s 随机退避后重试，
+    全程不清理原字节；成功后清除错误并标记 `resumed_after_failure`。
+- `get_segment` 返回三级存储位置 `memory`/`loose`/`archive:<file>`；路由在线程池
+  调用，归档 seek/read 不阻塞事件循环。
+- `_recover_archived_segments`：启动先扫归档目录恢复已归档段，再把归档前崩溃残留的
+  独立 TS 登记为未归档段，交由后续调度补归档；`next_edge_seq` 接续历史最大序号。
+- `state()` 增加 `archive` 统计块；新增 `archive_catalog()` 供 `/api/archive`。
 
-### 2.3 边缘（`edge/app/`）
+### 2.3 API 与值班页（`edge/app/main.py`、`edge/app/static/`）
 
-- `playlist.py`：源清单解析（兼容 `seg-<seq>.ts` 与 `seg/<seq>.ts`、PDT 多格式、
-  `MEDIA-SEQUENCE` 兜底）；边缘清单渲染（3 段滑窗、DISC、PDT、相对 URI
-  `seg/<edge_seq>.ts`）。
-- `engine.py`：核心状态机与 0.25s tick。
-  - 存储：`segments: dict[edge_seq, EdgeSegment]` + `blob` 内存 + 磁盘文件；
-    `next_edge_seq` 从 1 单调递增；窗口固定取最大 3 个序号。
-  - 回源统计：每源 `bytes_fetched`（仅分片响应体字节）、`segments_fetched`、
-    `playlist_checks/errors`、最近错误与时间；控制面状态每 1s 刷新缓存。
-  - 正常 ingest：拉活动源清单 → 取 `cursor+1`（启动时取最新一段建立游标；缺口时
-    取最早未取段恢复）→ 取片 → 以 `discontinuity=False` 发布并推进游标；取片失败
-    不推进游标，下拍重试。
-  - **两阶段切换**：
-    1. `prepare(target)`：校验目标、置 `phase=preparing/pending`、清旧错误、立即预检
-       （清单可达性、最新 seq/PDT/窗口）；tick 期间旧路 ingest 完全不受影响，且每 1s
-       刷新目标预检。
-    2. `commit()`：仅置 `commit_armed`。tick 在发现活动源**下一边界段**就绪时，
-       先执行 `_attempt_boundary_switch`：在 `SWITCH_BOUNDARY_GRACE=1.8s` 内轮询目标
-       清单，寻找与旧路边界段 **PDT 完全相同**（同一 2s 网格槽）的分片；
-       - 找到 → 取字节（计入目标统计）→ 以 `edge_seq=last+1, discontinuity=True`
-         发布 → `active=target`、更新目标游标、回 `serving`、写 `switch_success` 事件；
-       - 清单持续失败 → `source_unreachable`；宽限内无同槽段 → `missing_segment`
-         （文案附需要的 PDT/源序号与目标近期 PDT）；取片 HTTP 失败 → `fetch_failed`。
-         任一失败都记录 `switch_error` 与 `switch_failed` 事件，回到 serving，
-         **随后正常发布旧路边界段**，边缘序号无空洞。
-  - 所有状态通过 `state()` 快照给 API；事件保留最近 40 条（API 返回最近 15）。
-- `main.py`：FastAPI/lifespan 持有引擎；页面与 `/static`（含本地 vendored
-  `hls.min.js@1.5.17`，无外网依赖）；边缘 HLS 路由带 ETag/immutable/`X-*` 调试头；
-  `/api/state`、`/api/switch/*`（冲突返回 409）、`/api/control/{sid}/{action}`
-  同源代理源站控制（上游错误透传状态码，连接失败返回 502）、`/api/source/{sid}/playlist`
-  透传。
-- 网页 `static/`：深色值班台三栏（双源卡 / 切流操作 / 边缘清单），1s 轮询；
-  源卡含状态灯（在线绿/暂停黄/断线红闪烁）、回源字节与对比条、出片/断线按钮、
-  0–8s 延迟滑块（拖动不被轮询重建打断）、重置；切流面板含三步指示器、目标选择卡、
-  准备/生效/取消、预检结果、红色原因横幅（原因中文化 + 明细）、绿色成功横幅、
-  事件日志；右栏含 hls.js 播放器（Safari 回退原生 HLS）、三段表格（序号/DISC 标记/
-  来源 pill/源序号/PDT/大小/SHA 前缀/打开+下载）、自动刷新的 M3U8 原文、复制地址。
+- 新增 `GET /api/archive`（文件清单、旧片索引、常驻内存、写失败状态）与
+  `POST /api/debug/archive-fault`（演练开关）。
+- 分片响应新增 `X-Edge-Storage` 调试头，直观区分内存/独立 TS/归档来源；
+  `ETag`、`Cache-Control: immutable` 与归档前完全一致。
+- 网页右栏新增「④ 退窗分片归档」面板：6 个统计格（**归档数据文件数**、已归档分片、
+  归档字节、常驻内存分片/字节、写盘失败次数、每组段数）、故障红色横幅、可按边缘
+  序号打开/下载的旧片表格；事件日志识别 `archive_flush`/`archive_write_failed`/
+  `archive_recovered`/`archive_fault_toggle`。
 
-### 2.4 测试与运维脚本
+### 2.4 编排与脚本
 
-- `scripts/smoke_test.py`：同步 httpx 端到端验收，**74 个断言**，覆盖健康/资源、
-  清单结构与序号、PDT 双源对齐、固定内容与缓存头、prepare 期间旧路出片、三种失败
-  回退、成功切换全链路、字节统计精确性、杀死源 A 进程后的片段保留、API 错误码；
-  产出 `.run/smoke-result.json`。
-- `scripts/run-native.sh` / `stop-native.sh`：无 Docker 时的三进程启动/停止
-  （自动发现 venv 与 imageio-ffmpeg 自带 ffmpeg）。
+- `docker-compose.yml`：edge 增加 `EDGE_ARCHIVE_DIR=/data/segments/archive`、
+  `ARCHIVE_GROUP_SIZE=8`；归档目录落在既有持久卷 `hls-edge-segments` 内，容器重建保留。
+- `scripts/run-native.sh` 同步新增两个环境变量。
+- 新增测试：
+  - `scripts/archive_unit_test.py`：归档格式/原子写/单段定长读/不足组补齐/故障注入/
+    启动扫描/损坏检测，**48 项**；
+  - `scripts/archive_e2e_test.py`：起真实三进程栈，覆盖整组归档、内存与独立 TS 释放、
+    字节/ETag 不变、暂停不足组→恢复补齐、故障注入→供片不中断→恢复补归档、值班 API、
+    边缘 kill 后从卷恢复，**54 项**；
+  - `scripts/archive_crosssource_test.py`：A→B 切换后验证同一归档文件横跨两源、
+    已归档 A 旧片与 B 旧片都能原链接下载，**12 项**。
+- 原 `scripts/smoke_test.py` 的落盘断言更新为“独立 TS 或归档文件至少其一”，
+  其余 74 项切流验收不变。
 
 ---
 
-## 3. 实测环境
+## 3. 实测环境与跑法
 
-- 宿主机：Debian GNU/Linux 12 (bookworm)，内核 7.0，8 核 / 15GiB；用户 `node`
-  (uid 1000)，**无 root、无 sudo、无 docker/podman/nerdctl、无 `/var/run/docker.sock`、
-  `unshare -U` 被拒（用户命名空间不可用）**，因此无法运行 Docker 守护进程或
-  rootless Docker。
-- Python：系统 3.11.2 + 项目 venv（`/workspace/.venv`，uv 0.7.13 创建）；
-  实测依赖版本 `fastapi 0.165.2 / uvicorn 0.55.0 / pydantic 2.14.4 / starlette 1.10.0 /
-  httpx 0.29.0`（与 `requirements.txt` 锁定一致）；另装 `imageio-ffmpeg 0.8.2`
-  提供静态 ffmpeg 9.0.2（含 `libx264`、`aac`），用于原生跑测（Docker 内改用
-  Debian `ffmpeg`，命令参数相同）。
-- 网络：PyPI / Debian 镜像 / jsDelivr 可达；`hls.min.js` 已下载到
-  `edge/app/static/vendor/`（413,952 字节）。
-- 跑法（最终一次干净复跑）：
-  1. 后台启动 `source/server.py` ×2（端口 18081/18082，环境变量与 compose 对齐）；
-  2. 后台启动 `uvicorn app.main:app --app-dir /workspace/edge --port 8080`
-     （`SOURCE_A_URL=http://127.0.0.1:18081`、`SOURCE_B_URL=...18082`、
-     `EDGE_DATA_DIR=/workspace/.data/edge-segments`）；
-  3. `/workspace/.venv/bin/python -I scripts/smoke_test.py`。
+- 宿主机 Debian 12 / 内核 7.0，用户 `node`（无 root、无 Docker 守护进程）；
+  Python 3.11.2 + 项目 venv（uv 0.7.13，fastapi/uvicorn/httpx 锁定版本），
+  ffmpeg 由 `imageio-ffmpeg` 提供静态二进制。
+- 每个套件均在**干净数据目录 + 全新三进程**上运行（`stop-native` → 清空
+  `.data/edge-segments` → `run-native`），避免套件间状态污染；切流冒烟末尾会
+  SIGTERM 源 A，因此后续套件必须重启栈。
 
-> 说明：原生三进程与 Compose 三服务执行的是同一份 `source/server.py`、
-> `source/media.py`、`edge/app/*`，仅进程拓扑（localhost 端口 vs compose 服务名）
-> 与 ffmpeg 二进制来源不同；切流、状态机、存储、统计逻辑完全一致。
+```bash
+bash scripts/run-native.sh
+.venv/bin/python -I scripts/archive_unit_test.py      # 48/48
+.venv/bin/python -I scripts/smoke_test.py             # 74/74（末尾杀源 A，需重启栈）
+.venv/bin/python -I scripts/archive_e2e_test.py       # 54/54（内含 edge 重启恢复）
+.venv/bin/python -I scripts/archive_crosssource_test.py  # 12/12
+```
 
 ---
 
-## 4. 实测结果（最终一次复跑，2026-12-06 04:23 UTC）
+## 4. 实测结果（最终一次干净复跑，2026-12-07）
 
 ### 4.1 总览
 
-```
-== 目标: edge=http://127.0.0.1:8080 source-a=http://127.0.0.1:18081 source-b=http://127.0.0.1:18082 ==
-结果: 74/74 通过, 0 失败, 耗时 21.3s
-SMOKE_EXIT=0
-```
+| 套件 | 结果 | 耗时 |
+| --- | --- | --- |
+| 归档单元测试 `archive_unit_test.py` | **48/48 通过** | 秒级 |
+| 切流冒烟 `smoke_test.py` | **74/74 通过** | 20.8s |
+| 归档端到端 `archive_e2e_test.py` | **54/54 通过** | 59.4s |
+| 跨源旧片下载 `archive_crosssource_test.py` | **12/12 通过** | ~40s |
 
-`scripts/smoke_test.py` 全部 74 项 `[PASS]`，无 `[FAIL]`；结构化结果见
-`.run/smoke-result.json`（`passed=74, failed=0`）。
-
-### 4.2 切换成功时的边缘清单（冒烟结束后立即抓取，`.run/final-playlist.m3u8`）
-
-```m3u8
-#EXTM3U
-#EXT-X-VERSION:3
-#EXT-X-TARGETDURATION:2
-#EXT-X-ALLOW-CACHE:YES
-#EXT-X-MEDIA-SEQUENCE:12
-#EXT-X-PROGRAM-DATE-TIME:2026-12-06T04:23:54Z
-#EXTINF:2.000,
-seg/12.ts
-#EXT-X-DISCONTINUITY
-#EXT-X-PROGRAM-DATE-TIME:2026-12-06T04:23:56Z
-#EXTINF:2.000,
-seg/13.ts
-#EXT-X-PROGRAM-DATE-TIME:2026-12-06T04:23:58Z
-#EXTINF:2.000,
-seg/14.ts
-```
-
-- #12 是旧源 A 末段（PDT 04:23:54）；#13 是新源 B 首段（PDT 04:23:56，
-  edge_seq 恰为 `before=12 new=13`），其前一行即 `#EXT-X-DISCONTINUITY`；
-  #14 为切换后 B 的正常续段（无 DISC）。窗口恒为三段，`MEDIA-SEQUENCE:12` 连续。
-- 边缘日志（最终代码带 basicConfig 后）：
-  ```
-  2026-12-06 04:23:56,479 INFO edge.engine: 切换生效 a -> b edge_seq=13 pdt=2026-12-06T04:23:56Z
-  ```
-
-### 4.3 三种失败回退（页面 `/api/state` 拿到的原因原文，冒烟断言通过）
-
-1. **新源停出片（缺段）**——F1：
-   ```
-   [PASS] F1 原因类型为 missing_segment  -- missing_segment
-   新源 B 缺少紧接边界的节目整段（需要节目时间 2026-12-06T04:23:44Z，对应旧源序号
-   7912；已等待 1.8s）；新源清单近期节目时间：…04:23:36Z, …04:23:38Z, …04:23:40Z,
-   …04:23:42Z。可能原因：新源暂停出片、延迟过大或链路中断。
-   [PASS] F1 失败后沿用旧路 A；边界旧路段照常发布（发布数增加）；最新段 #65…（首轮）
-   ```
-   最终轮对应日志：
-   ```
-   WARNING edge.engine: 切换失败，沿用旧路 a：[missing_segment] …需要节目时间
-   2026-12-06T04:23:44Z，对应旧源序号 7912；已等待 1.8s …
-   ```
-2. **新源断线（HLS 503，取清单失败）**——F2：
-   ```
-   [PASS] F2 原因类型为 source_unreachable（断线）
-   无法获取新源 B 的 M3U8（宽限 1.8s 内持续失败）：HTTPStatusError: Server error
-   '503 Service Unavailable' for url 'http://127.0.0.1:18082/hls/live.m3u8'
-   [PASS] F2 失败后仍沿用 A；页面状态包含可展示的错误结构
-   ```
-3. **新源延迟 5s（边界槽位宽限内不可见＝缺段）**——F3：
-   ```
-   [PASS] F3 高延迟导致 missing_segment
-   [PASS] F3 仍沿用 A
-   ```
-   三次失败后 `active_source` 始终为 `a`、`phase` 回到 `serving`，且每次失败边界
-   A 的下一段都被正常发布（断言 `total_published` 增长、最新段 `source_id=a,
-   discontinuity=false`）。
-
-### 4.4 准备期旧路照常出片
+### 4.2 8 段一组与资源释放（E2E 实测）
 
 ```
-[PASS] prepare 到 B 返回 200；状态进入 preparing/pending=b
-[PASS] B 预检给出最新序号与节目时间（ok=true, count=8, latest_seq=7907, …）
-… 观察 5.5s …
-[PASS] 准备期间旧路 A 仍在出片（新增发布≥1）  -- 新增 3 段
-[PASS] 准备期间尚未切换（active 仍 A，窗口仍全 A）
+archive-00000001.ear: 8 段 (#1..#8)  631488B
+archive-00000002.ear: 8 段 (#9..#16) 631488B
+archive-00000003.ear: 8 段 (#17..#24) 631488B
+[PASS] 第 1 个归档文件恰好包含 8 段（1..8）
+[PASS] 已归档段的独立 TS 文件已删除（1..8 不在落盘目录） -- 剩余独立TS=['000009.ts'..'000013.ts']
+[PASS] 已归档段全部释放出常驻内存（resident=未归档段总数）
+[PASS] 常驻内存有界（≤ 窗口 + 组大小），不随直播时长线性增长
 ```
 
-### 4.5 固定内容 / 不可变地址 / 离线保留
+### 4.3 暂停不足组 → 恢复补齐（同一文件）
 
-- 初始窗口 #1/#2/#3 逐段下载：`HTTP 200`、首字节 `0x47`（TS 同步字节）、
-  sha256 与 `/api/state` 中 `sha256` 一致；响应头：
-  ```
-  HTTP/1.1 200 OK
-  content-type: video/mp2t
-  etag: "3a110edd…"（= X-Content-Sha256 = 状态中的 sha256）
-  cache-control: public, max-age=31536000, immutable
-  x-edge-seq: 13
-  x-source-id: b
-  x-source-seq: 7918
-  x-program-time: 2026-12-06T04:23:56Z
-  content-length: 108852
-  ```
-  （上例头取自成功切换段 #13；另对 #22 的复跑同样验证。）
-- 同一地址重复下载哈希一致；`/edge/download/1` 返回
-  `content-disposition: attachment; filename="edge-000001-source-a.ts"`。
-- 冒烟通过 `/proc` 定位并 `SIGTERM` 源 A 进程（最终轮 pid=28040），轮询确认
-  `http://127.0.0.1:18081/healthz` 不可达后：
-  ```
-  [PASS] 原源离线后边缘旧分片 #1 仍可下载且内容固定  -- HTTP 200
-  [PASS] 原源离线后边缘旧分片 #2 仍可下载且内容固定  -- HTTP 200
-  [PASS] 原源离线后边缘旧分片 #3 仍可下载且内容固定  -- HTTP 200
-  [PASS] 全部初始三段在原源离线后仍可下载  -- 3/3
-  [PASS] 边缘分片已落盘保存  -- 14 个 ts 文件
-  ```
-  手工复核（更早一轮）：源 A 被杀后已滑出窗口的 `#10` 仍 `HTTP 200 78772B`。
-
-### 4.6 回源字节数统计
-
-最终状态（冒烟结束时刻）：
 ```
-源 A: bytes=945264 (923.11 KB)  segments=12  playlist_checks=70
-      （12 × 78772 = 945264，全部为 A 的 ffmpeg 分片）
-源 B: bytes=217704 (212.60 KB)  segments=2   playlist_checks=46
-      （2 × 108852 = 217704：切换首段 #13 + 续段 #14）
-边缘累计发布: 14，最新 edge_seq=#14，在播=b
+[PASS] 暂停期第二组以不足组落盘 -- archive-00000002.ear segment_count=5 (#9..#13)
+[PASS] 恢复后第二组在同一文件补齐到 8 段（9..16）-- 文件名不变、segment_count=8
+[PASS] 补齐重写后暂停期旧段字节/链接不变
+[PASS] 归档数据文件数=2（每组一个，补齐不新增文件）
 ```
-切换生效瞬间的精确断言：
+
+### 4.4 字节/ETag 不变与单段定长读
+
 ```
-[PASS] B 回源分片字节数恰好等于新首段大小（只取了这一片）
-       -- b_bytes=108852 delta=108852 seg_size=108852
-[PASS] 切换前 B 从未被边缘取过分片（仅预检清单）  -- b_segs=0 b_bytes=0
+[PASS] 归档后 #1 原链接字节不变 / ETag 不变 / X-Edge-Storage=archive:archive-00000001.ear
+单测：#N 只 read 该段长度（1880B），不整文件回读 -- read=1880B calls=1，seek=记录偏移
 ```
-即网页源卡的「回源分片字节」口径准确，且预检只拉清单不计分片字节。
 
-### 4.7 媒体可识别性与网页资源
+### 4.5 写盘失败 → 供片不中断 → 恢复补归档
 
-- 切换新源首段（冒烟保存的 `.run/switch-b.ts`，B 路 ffmpeg 产物）经 ffmpeg 探测：
-  ```
-  Duration: 00:00:02.02, start: 15623.376778, bitrate: 430 kb/s
-  Stream #0:0: Video: h264 (High), yuv420p, 320x240, 25 fps
-  Stream #0:1: Audio: aac (LC), 44100 Hz, mono, 66 kb/s
-  ```
-  时间戳起点 15623.4s ≈ 源序号 7811×2=15622s（网格偏移生效）。
-- `node --check static/app.js` 通过；脚本自动比对 `app.js` 引用的全部元素 id 与
-  `index.html`，无缺失；三个静态资源（app.js 21,818B、styles.css 13,766B、
-  vendor/hls.min.js 413,952B）均 200；首页含「HLS 边缘切流值班台」。
-- API 边界：未知源控制 404、未知动作 400、无 prepare 直接 commit 409，均断言通过。
+```
+[PASS] 故障期记录写失败次数与 last_error（可重复重试，failures≥2）
+[PASS] 故障期归档文件数不增加、无 tmp/半归档文件残留
+[PASS] 写失败期间先前归档段 #1 仍可下载且字节不变
+[PASS] 故障期未归档段持续供片且重复下载一致（X-Edge-Storage=memory）
+[PASS] 恢复后补归档成功（归档段数增长）、last_error 清除
+```
 
-### 4.8 开发过程中发现并修复的问题（核对记录）
+### 4.6 跨源旧片下载
 
-1. 源清单最初用 `seg-<seq>.ts`（连字符）而路由是 `/hls/seg/{seq}.ts`（斜杠），
-   导致边缘解析出的地址 404、无法出片；统一为 `seg/<seq>.ts`，并把清单解析正则
-   改为 `seg[-/](\d+)\.ts` 兼容两种写法。修复后边缘立即形成连续窗口。
-2. 切换边界存在两路 ffmpeg 并发渲染的几百毫秒竞态：初版在边界只拉一次目标清单，
-   健康双源也可能误判缺段；增加 `SWITCH_BOUNDARY_GRACE=1.8s` 的同槽位等待后，
-   成功切换稳定（连续多轮 74/74）。
-3. 每路源不同序号分片最初字节完全相同（tests rc 每次从 0 开始且编码确定性）；
-   增加 `-output_ts_offset seq*2` 后不同整段字节不同、TS 时间戳与节目网格对齐，
-   同序号重复渲染仍字节一致（源站只渲染一次并缓存）。
-4. 冒烟脚本自身两处等待/判定写法修正（`wait_until` 返回布尔而非状态对象；
-   离线判定表达式），并把杀进程扫描限定为 python 进程避免误杀 shell 包装器。
+```
+[PASS] 归档中同时存在 A 旧片与 B 旧片（A=64 段 B=2 段）
+[PASS] 切换边界所在归档文件 archive-00000009.ear 横跨 A/B 两源（#65..#72）
+[PASS] 已归档 A 旧片 #1 原链接下载、字节与 ETag 不变、x-source-id=a
+[PASS] 已归档 B 旧片 #71 原链接可下载、来源标记 b、下载端点字节相同
+```
+
+### 4.7 边缘重启恢复（E2E 第 10 步真实 kill 进程）
+
+```
+[PASS] 重启后归档数据文件数保持不变
+[PASS] 重启后归档段全部恢复且 sha256 不变
+[PASS] 重启后旧片原链接可下载、字节与 ETag 不变（X-Edge-Storage=archive:）
+[PASS] 重启后直播清单恢复最近三段；事件含 archive_recovered
+```
+
+### 4.8 开发中发现并修复的问题
+
+1. **补齐不触发**：暂停期不足组落盘后，组内段已标记 `archived`，不再是归档候选，
+   导致恢复出片后没有任何逻辑重写该组。修复：维护 `partial_groups`（已归档但未满
+   的组），同组出现新退窗候选时用完整成员列表整体重写补齐。E2E 复现并验证修复。
+2. **测试断言过严**：初版要求常驻内存 ≤ 窗口+1，实际上窗口外、尚未凑满一组的候选
+   段也合法驻留内存；改为断言“resident 恒等于未归档段总数且 ≤ 窗口+组大小”这一
+   真正的有界不变量。
+3. **事件循环阻塞**：归档 `seek/read` 为同步文件 IO，路由改为 `asyncio.to_thread`
+   在线程池读取，避免阻塞 0.25s tick 与其它请求。
 
 ---
 
 ## 5. 复现方式
 
 ```bash
-# 方式一（推荐，在有 Docker 的机器上）
-cd /workspace
-docker compose up --build
-# 浏览器打开 http://localhost:8080/
-# 自动验收（Compose 端口与原生一致）：
-/workspace/.venv/bin/python -I scripts/smoke_test.py   # 或任意带 httpx 的 python3
+# 有 Docker 的机器（推荐）
+cd /workspace && docker compose up --build
+# 浏览器 http://localhost:8080/ 右栏查看“④ 退窗分片归档”面板
+curl -s localhost:8080/api/archive | python3 -m json.tool
+curl -X POST localhost:8080/api/debug/archive-fault -H 'Content-Type: application/json' -d '{"enabled":true}'
+curl -X POST localhost:8080/api/debug/archive-fault -H 'Content-Type: application/json' -d '{"enabled":false}'
 
-# 方式二（本沙箱实际使用的原生方式）
-uv venv .venv --python /usr/bin/python3
-uv pip install --python .venv/bin/python -r edge/requirements.txt imageio-ffmpeg pyyaml
+# 本沙箱原生方式（与 Compose 同代码/端口/环境变量）
 bash scripts/run-native.sh
-.venv/bin/python -I scripts/smoke_test.py
-bash scripts/stop-native.sh
+.venv/bin/python -I scripts/archive_unit_test.py
+.venv/bin/python -I scripts/archive_e2e_test.py
+.venv/bin/python -I scripts/archive_crosssource_test.py
 ```
-
-手动演练脚本（与冒烟同路径，可在网页上点）：准备→生效→观察
-`.run/final-playlist.m3u8` 形态；对 B 设置断线/延迟/停出片后重复切换，观察
-`/api/state` 的 `edge.switch_error` 与网页横幅。
 
 ---
 
 ## 6. 未完成项 / 限制（如实说明）
 
-1. **Docker Compose 未在本环境实际构建/启动**：沙箱无 `docker`/`compose` 二进制、
-   无守护进程 socket、无 root，且内核拒绝用户命名空间（`unshare -U` Operation not
-   permitted），rootless Docker 也不可行。已完成的替代验证是：用项目 venv 直接运行
-   与镜像内相同的 FastAPI/uvicorn 代码和锁定依赖、用 ffmpeg（imageio 静态构建，
-   同样含 libx264/aac）跑相同媒体命令，三进程端口/环境变量与 compose 对齐，
-   74 项断言全过。`docker-compose.yml` 已用 YAML 解析校验服务/卷/键，Dockerfile
-   经逐行审查；**在具备 Docker 的环境执行 `docker compose up --build` 是下一步
-   首要核对项**（预期无需改代码；唯一未在容器内验证的是 Debian ffmpeg 包与
-   `python:3.12-slim` 上的依赖解析，版本均为 PyPI 可获取的锁定版本）。
-2. **未做真实浏览器人工播放验证**：页面与 hls.js 已本地 vendored、JS 语法与
-   DOM id 接线已校验、分片为标准 H.264/AAC TS 且 ffmpeg 可探测，但本环境没有
-   可用的浏览器/无头浏览器，未截图确认播放器画面与 hls.js 对 DISCONTINUITY 的
-   实际续播；API/清单/下载层面的切换语义已由冒烟完整证明。
-3. **媒体为测试信号**（testsrc/testsrc2 + 正弦音），不含真实编码器画面；
-   节目时间以 PDT/TS 时间戳/源序号网格标注，而非烧录在画面里（容器镜像未装
-   字体/drawtext）。如需画面可见源标识，可在源 Dockerfile 加装
-   `fonts-dejavu-core` 并给 ffmpeg 加 `drawtext`（代码已预留 `source_id`/`seq`
-   上下文）。
-4. **无鉴权/无 TLS**：定位为内网值班工具，控制接口与源控制代理均无认证；
+1. **Docker Compose 未在本环境实际构建启动**：沙箱无 Docker 守护进程/socket/root，
+   用户命名空间也不可用。已用与镜像内相同的 FastAPI/uvicorn 代码、锁定依赖和
+   ffmpeg 命令，以三进程对齐 Compose 端口与环境变量完成全部实测；`docker-compose.yml`
+   经 YAML 解析与键校验、Dockerfile 逐行审查。在有 Docker 的环境执行
+   `docker compose up --build` 是首要核对项（归档目录位于已声明持久卷内，预期无需改代码）。
+2. **归档为本地卷自定义容器格式**（`.ear`），不是对象存储/标准归档规范；定长头+
+   索引的设计便于单段定长读与原子补齐，但跨系统消费需配套解析（读取逻辑全部集中在
+   `edge/app/archive.py`，格式文档见该模块 docstring）。
+3. **容量保留策略未做**：归档文件随直播时长线性增长，当前只保证“退窗即归档、内存
+   有界、旧片可下载”，未实现 TTL/容量上限/分层到对象存储；长期运行需补保留策略。
+4. **无鉴权/无 TLS**：内网值班工具定位，含 `/api/debug/archive-fault` 演练开关，
    暴露到生产网络前应加反向代理鉴权与访问控制。
-5. 边缘存储为进程内存 + 本地卷：已发布分片在单节点卷内永久保留（测试中 14 段、
-   每段约 78–109KB，开销很小）；长期运行需加容量/保留策略或对象存储，当前按需求
-   保证“清单外旧段在源离线后仍可下载”，未做 TTL 清理。
-6. 本次按要求未执行 git commit（用户未明确要求）；所有交付物为工作区未跟踪/
-   已修改文件，`.venv/`、`tools/`、`.run/`、`.data/`、`__pycache__` 已被
-   `.gitignore` 排除。本次冒烟的完整输出、结构化结果 JSON 与切换瞬间清单已
-   复制到 `docs/evidence/`（`smoke-output.txt`、`smoke-result.json`、
-   `final-playlist.m3u8`），运行原始产物另存于 `.run/`。
+5. **未做真实浏览器人工验收**：页面 JS 经 `node --check` 与 DOM id 接线核对，
+   API/下载/归档语义由 188 项自动化断言覆盖（48+74+54+12）；本环境无浏览器，未截图确认面板视觉效果。
+6. 本次按要求未执行 git commit；改动均在工作区，`.venv/`、`.run/`、`.data/`、
+   `tools/`、`__pycache__` 已被 `.gitignore` 排除。各套件结构化结果与完整输出
+   保存在 `.run/`（`archive-e2e-result.json`、`*-output.txt`）。

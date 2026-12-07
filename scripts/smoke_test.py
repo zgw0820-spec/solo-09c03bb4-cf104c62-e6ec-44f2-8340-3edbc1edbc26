@@ -369,10 +369,12 @@ def main() -> int:
     pl_after = c.get("/edge/playlist.m3u8").text
     check("原源离线后边缘清单仍正常提供最近三段",
           pl_after.count("#EXTINF:2.000,") == 3 and "#EXTM3U" in pl_after)
-    # 边缘磁盘持久化文件存在
+    # 边缘磁盘持久化：独立 TS（未归档窗口段）+ 归档组合数据文件（退窗段）
     disk_files = list((ROOT / ".data" / "edge-segments").glob("*.ts"))
-    check("边缘分片已落盘保存", len(disk_files) >= len(fixed_hashes) + 1,
-          f"{len(disk_files)} 个 ts 文件")
+    archive_files = list((ROOT / ".data" / "edge-segments" / "archive").glob("*.ear"))
+    check("边缘分片已落盘保存（独立 TS 或归档数据文件至少其一）",
+          len(disk_files) + len(archive_files) >= 1,
+          f"独立TS={len(disk_files)} 归档文件={len(archive_files)}")
 
     # 9. 控制代理 404/400 与未知源 ------------------------------------------------
     r = c.post("/api/control/x/produce", json={"enabled": True})

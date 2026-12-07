@@ -57,6 +57,8 @@ curl -fsS -X POST http://127.0.0.1:18082/control/reset >/dev/null || true
 
 EDGE_PORT=8080 \
 EDGE_DATA_DIR="$ROOT/.data/edge-segments" \
+EDGE_ARCHIVE_DIR="$ROOT/.data/edge-segments/archive" \
+ARCHIVE_GROUP_SIZE="${ARCHIVE_GROUP_SIZE:-8}" \
 INITIAL_SOURCE=a \
 SOURCE_A_URL="http://127.0.0.1:18081" \
 SOURCE_B_URL="http://127.0.0.1:18082" \

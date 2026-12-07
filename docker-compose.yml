@@ -76,6 +76,9 @@ services:
       SOURCE_A_LABEL: "源站 A · 主编码器（检修前旧路）"
       SOURCE_B_LABEL: "源站 B · 备用编码器（切换新路）"
       EDGE_DATA_DIR: /data/segments
+      # 退窗分片归档：每 8 段共用一个数据文件，暂停出片时不足组先落盘、恢复后补齐
+      EDGE_ARCHIVE_DIR: /data/segments/archive
+      ARCHIVE_GROUP_SIZE: "8"
       EDGE_PORT: "8000"
       # 边界处等待目标源同槽位分片的宽限秒数（渲染竞态缓冲）
       SWITCH_BOUNDARY_GRACE: "1.8"

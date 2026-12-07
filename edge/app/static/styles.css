@@ -314,3 +314,19 @@ input[type="range"] { flex: 1; accent-color: var(--primary); }
 ::-webkit-scrollbar { width: 9px; height: 9px; }
 ::-webkit-scrollbar-thumb { background: #2c3a72; border-radius: 5px; }
 ::-webkit-scrollbar-track { background: transparent; }
+
+/* ---------------------------------------------------------------------------
+   归档面板（退窗分片 8 段一组）
+--------------------------------------------------------------------------- */
+.archive-panel { margin-top: 14px; }
+.archive-panel .section-title { font-size: 15px; margin-bottom: 10px; }
+.arch-stat-grid {
+  display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin-bottom: 8px;
+}
+.arch-stat-grid .stat {
+  background: #0c1531; border: 1px solid var(--line); border-radius: 9px; padding: 8px 10px;
+}
+.arch-fault { color: #fca5a5; font-weight: 700; font-size: 12.5px; }
+.archive-raw summary { cursor: pointer; font-size: 12.5px; color: #b9c6f2; padding: 4px 0; user-select: none; }
+.archive-table { margin-top: 8px; }
+.archive-table .mono { font-size: 11.5px; }

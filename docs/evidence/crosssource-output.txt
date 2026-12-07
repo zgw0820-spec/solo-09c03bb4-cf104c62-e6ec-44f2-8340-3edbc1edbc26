@@ -1,0 +1,14 @@
+[PASS] 切换前 #1 为 A 来源且已归档
+[PASS] A 旧片归档后仍可原链接下载
+[PASS] prepare 到 B 200  -- 200
+[PASS] B 首段紧接 A 末段  -- 31 -> 32
+[PASS] 归档中同时存在 A 旧片与 B 旧片（跨源归档）  -- A=25 段 B=1 段
+[PASS] 切换边界所在归档文件 archive-00000004.ear 横跨 A/B 两源（按边缘发布顺序同组）  -- {"group": 3, "file": "archive-00000004.ear", "segment_count": 8, "size_bytes": 661568, "first_edge_seq": 25, "last_edge_seq": 32, "mtime": "2026-12-07T01:57:40"}
+[PASS] 已归档 A 旧片 #1 原链接下载、字节与 ETag 不变  -- archive:archive-00000001.ear
+[PASS] 已归档 B 旧片 #32 原链接可下载且来源标记为 B  -- archive:archive-00000004.ear
+[PASS] B 旧片字节与状态 sha256/ETag 一致，下载端点字节相同
+[PASS] 切换后直播清单仍为最近三段且全部来自 B
+[PASS] 在播窗口最新段 #35 仍由内存提供
+[PASS] 源 B 直连健康
+
+== 跨源旧片下载: 12/12 通过, 0 失败 ==
