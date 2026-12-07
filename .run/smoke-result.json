@@ -1,0 +1,406 @@
+{
+  "started_at": "2026-12-06T04:23:58",
+  "duration_seconds": 21.3,
+  "total": 74,
+  "passed": 74,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "三个服务健康检查通过",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "首页 HTML 可访问且含值班台标题",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "静态资源 /static/app.js 200",
+      "ok": true,
+      "detail": "200 21818B"
+    },
+    {
+      "name": "静态资源 /static/styles.css 200",
+      "ok": true,
+      "detail": "200 13766B"
+    },
+    {
+      "name": "静态资源 /static/vendor/hls.min.js 200",
+      "ok": true,
+      "detail": "200 413952B"
+    },
+    {
+      "name": "边缘清单保留最近三段",
+      "ok": true,
+      "detail": "edge_seq=[1, 2, 3]"
+    },
+    {
+      "name": "边缘媒体序号连续递增",
+      "ok": true,
+      "detail": "[1, 2, 3]"
+    },
+    {
+      "name": "初始在播源为 A",
+      "ok": true,
+      "detail": "a"
+    },
+    {
+      "name": "M3U8 含 EXTM3U 与 TARGETDURATION:2",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "MEDIA-SEQUENCE 等于窗口最早段序号",
+      "ok": true,
+      "detail": "#EXT-X-MEDIA-SEQUENCE:1"
+    },
+    {
+      "name": "初始清单没有 DISCONTINUITY",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "清单每段都标注节目时间 PDT",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "清单使用相对固定地址 seg/<seq>.ts",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "源 A M3U8 每段带 PDT 且 EXTINF 2s",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "源 B M3U8 每段带 PDT 且 EXTINF 2s",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "双源共享节目时间网格（近期 PDT 有交集）",
+      "ok": true,
+      "detail": "A末=['#EXT-X-PROGRAM-DATE-TIME:2026-12-06T04:23:36Z'] B末=['#EXT-X-PROGRAM-DATE-TIME:2026-12-06T04:23:36Z']"
+    },
+    {
+      "name": "边缘分片 #1 下载为 TS(0x47)",
+      "ok": true,
+      "detail": "200 78772B sha=892e973db2d8"
+    },
+    {
+      "name": "分片 #1 内容哈希与状态一致",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "分片 #1 不可变缓存头",
+      "ok": true,
+      "detail": "public, max-age=31536000, immutable"
+    },
+    {
+      "name": "边缘分片 #2 下载为 TS(0x47)",
+      "ok": true,
+      "detail": "200 78772B sha=ba7de86e63e5"
+    },
+    {
+      "name": "分片 #2 内容哈希与状态一致",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "分片 #2 不可变缓存头",
+      "ok": true,
+      "detail": "public, max-age=31536000, immutable"
+    },
+    {
+      "name": "边缘分片 #3 下载为 TS(0x47)",
+      "ok": true,
+      "detail": "200 78772B sha=f396e63484c4"
+    },
+    {
+      "name": "分片 #3 内容哈希与状态一致",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "分片 #3 不可变缓存头",
+      "ok": true,
+      "detail": "public, max-age=31536000, immutable"
+    },
+    {
+      "name": "下载端点带 attachment 文件名",
+      "ok": true,
+      "detail": "attachment; filename=\"edge-000001-source-a.ts\""
+    },
+    {
+      "name": "同一地址重复下载内容完全一致",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "prepare 到 B 返回 200",
+      "ok": true,
+      "detail": "200"
+    },
+    {
+      "name": "状态进入 preparing/pending=b",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "B 预检给出最新序号与节目时间",
+      "ok": true,
+      "detail": "{\"checked_at\": \"2026-12-06T04:23:37.324Z\", \"ok\": true, \"error\": null, \"count\": 8, \"latest_seq\": 7908, \"latest_pdt\": \"2026-12-06T04:23:36Z\", \"window\": [{\"seq\": 7903, \"pdt\": \"2026-12-06T04:23:26Z\"}, {\"s"
+    },
+    {
+      "name": "准备期间旧路 A 仍在出片（新增发布≥1）",
+      "ok": true,
+      "detail": "新增 3 段"
+    },
+    {
+      "name": "准备期间尚未切换（active 仍 A，窗口仍全 A）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "准备期间 A 回源字节数持续增长",
+      "ok": true,
+      "detail": "A bytes=472632"
+    },
+    {
+      "name": "经边缘代理暂停 B 出片",
+      "ok": true,
+      "detail": "200"
+    },
+    {
+      "name": "commit 已排队",
+      "ok": true,
+      "detail": "200"
+    },
+    {
+      "name": "F1 原因类型为 missing_segment",
+      "ok": true,
+      "detail": "missing_segment"
+    },
+    {
+      "name": "F1 原因文案含节目时间对齐说明",
+      "ok": true,
+      "detail": "新源 B 缺少紧接边界的节目整段（需要节目时间 2026-12-06T04:23:44Z，对应旧源序号 7912；已等待 1.8s）；新源清单近期节目时间：2026-12-06T04:23:36Z, 2026-12-06T04:23:38Z, 2026-12-06T04:23:40Z, 2026-12-06T04:23:42Z。可能原因：新源暂停出片、延迟过"
+    },
+    {
+      "name": "F1 失败后沿用旧路 A",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "F1 边界旧路段照常发布（发布数增加）",
+      "ok": true,
+      "detail": "6 -> 8"
+    },
+    {
+      "name": "F1 失败后清单最新段仍来自 A 且无 DISC",
+      "ok": true,
+      "detail": "#8 a disc=False"
+    },
+    {
+      "name": "事件日志记录 switch_failed",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "经边缘代理置 B 断线",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "F2 原因类型为 source_unreachable（断线）",
+      "ok": true,
+      "detail": "source_unreachable"
+    },
+    {
+      "name": "F2 原因文案包含 HTTP/连接错误信息",
+      "ok": true,
+      "detail": "无法获取新源 B 的 M3U8（宽限 1.8s 内持续失败）：HTTPStatusError: Server error '503 Service Unavailable' for url 'http://127.0.0.1:18082/hls/live.m3u8'\nFor more information check: https://developer.mozilla.org/en-US/do"
+    },
+    {
+      "name": "F2 失败后仍沿用 A",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "页面状态包含可展示的错误结构",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "F3 高延迟导致 missing_segment",
+      "ok": true,
+      "detail": "missing_segment"
+    },
+    {
+      "name": "F3 仍沿用 A",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "切换前 B 从未被边缘取过分片（仅预检清单）",
+      "ok": true,
+      "detail": "b_segs=0 b_bytes=0"
+    },
+    {
+      "name": "成功场景 prepare 200",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "切换生效：active=B",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "切换后 phase 回到 serving 且无错误",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "新源首段来自 B",
+      "ok": true,
+      "detail": "{\"edge_seq\": 13, \"source_id\": \"b\", \"source_seq\": 7918, \"pdt\": \"2026-12-06T04:23:56Z\", \"size\": 108852, \"size_human\": \"106.30 KB\", \"sha256\": \"3a110edd224754270ea4ce4d43eb26de46f9ce62fff193068ba5facad10030d4\", \"discontinuit"
+    },
+    {
+      "name": "新源首段紧接清单末段（edge_seq = 旧末段+1）",
+      "ok": true,
+      "detail": "before=12 new=13"
+    },
+    {
+      "name": "新源首段标记 EXT-X-DISCONTINUITY",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "切换后窗口序号仍连续（最近三段）",
+      "ok": true,
+      "detail": "[11, 12, 13]"
+    },
+    {
+      "name": "边缘清单中 DISCONTINUITY 紧贴新源首段",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "切换后 MEDIA-SEQUENCE 为新窗口最早序号",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "旧路末段仍在最近三段窗口且位于新段之前",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "切换事件记录 success（含 from/to/edge_seq/pdt）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "新源首段下载哈希与状态一致",
+      "ok": true,
+      "detail": "108852B"
+    },
+    {
+      "name": "B 回源分片字节数恰好等于新首段大小（只取了这一片）",
+      "ok": true,
+      "detail": "b_bytes=108852 delta=108852 seg_size=108852"
+    },
+    {
+      "name": "A 累计回源字节数与分片数均为正（旧路统计持续）",
+      "ok": true,
+      "detail": "A bytes=945264 segs=12"
+    },
+    {
+      "name": "已找到并终止源 A 进程（模拟原源离线）",
+      "ok": true,
+      "detail": "pid=28040"
+    },
+    {
+      "name": "源 A 端口确实不可达",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "原源离线后边缘旧分片 #1 仍可下载且内容固定",
+      "ok": true,
+      "detail": "HTTP 200"
+    },
+    {
+      "name": "原源离线后边缘旧分片 #2 仍可下载且内容固定",
+      "ok": true,
+      "detail": "HTTP 200"
+    },
+    {
+      "name": "原源离线后边缘旧分片 #3 仍可下载且内容固定",
+      "ok": true,
+      "detail": "HTTP 200"
+    },
+    {
+      "name": "全部初始三段在原源离线后仍可下载",
+      "ok": true,
+      "detail": "3/3"
+    },
+    {
+      "name": "原源离线后边缘清单仍正常提供最近三段",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "边缘分片已落盘保存",
+      "ok": true,
+      "detail": "14 个 ts 文件"
+    },
+    {
+      "name": "未知源控制返回 404",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "未知控制动作返回 400",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "无准备时 commit 返回 409",
+      "ok": true,
+      "detail": ""
+    }
+  ],
+  "final_state": {
+    "active": "b",
+    "total_published": 14,
+    "last_edge_seq": 14,
+    "sources": {
+      "a": {
+        "bytes_fetched": 945264,
+        "bytes_fetched_human": "923.11 KB",
+        "segments_fetched": 12,
+        "playlist_checks": 70,
+        "playlist_errors": 0,
+        "last_ok_at": "2026-12-06T04:23:56.472Z",
+        "last_fetch_at": "2026-12-06T04:23:54.644Z",
+        "last_error": "控制面不可达: ConnectError: All connection attempts failed"
+      },
+      "b": {
+        "bytes_fetched": 217704,
+        "bytes_fetched_human": "212.60 KB",
+        "segments_fetched": 2,
+        "playlist_checks": 46,
+        "playlist_errors": 0,
+        "last_ok_at": "2026-12-06T04:23:58.267Z",
+        "last_fetch_at": "2026-12-06T04:23:58.270Z",
+        "last_error": null
+      }
+    }
+  }
+}

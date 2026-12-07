@@ -1,0 +1,84 @@
+== 目标: edge=http://127.0.0.1:8080 source-a=http://127.0.0.1:18081 source-b=http://127.0.0.1:18082 ==
+[PASS] 三个服务健康检查通过
+[PASS] 首页 HTML 可访问且含值班台标题
+[PASS] 静态资源 /static/app.js 200  -- 200 21818B
+[PASS] 静态资源 /static/styles.css 200  -- 200 13766B
+[PASS] 静态资源 /static/vendor/hls.min.js 200  -- 200 413952B
+[PASS] 边缘清单保留最近三段  -- edge_seq=[1, 2, 3]
+[PASS] 边缘媒体序号连续递增  -- [1, 2, 3]
+[PASS] 初始在播源为 A  -- a
+[PASS] M3U8 含 EXTM3U 与 TARGETDURATION:2
+[PASS] MEDIA-SEQUENCE 等于窗口最早段序号  -- #EXT-X-MEDIA-SEQUENCE:1
+[PASS] 初始清单没有 DISCONTINUITY
+[PASS] 清单每段都标注节目时间 PDT
+[PASS] 清单使用相对固定地址 seg/<seq>.ts
+[PASS] 源 A M3U8 每段带 PDT 且 EXTINF 2s
+[PASS] 源 B M3U8 每段带 PDT 且 EXTINF 2s
+[PASS] 双源共享节目时间网格（近期 PDT 有交集）  -- A末=['#EXT-X-PROGRAM-DATE-TIME:2026-12-06T04:23:36Z'] B末=['#EXT-X-PROGRAM-DATE-TIME:2026-12-06T04:23:36Z']
+[PASS] 边缘分片 #1 下载为 TS(0x47)  -- 200 78772B sha=892e973db2d8
+[PASS] 分片 #1 内容哈希与状态一致
+[PASS] 分片 #1 不可变缓存头  -- public, max-age=31536000, immutable
+[PASS] 边缘分片 #2 下载为 TS(0x47)  -- 200 78772B sha=ba7de86e63e5
+[PASS] 分片 #2 内容哈希与状态一致
+[PASS] 分片 #2 不可变缓存头  -- public, max-age=31536000, immutable
+[PASS] 边缘分片 #3 下载为 TS(0x47)  -- 200 78772B sha=f396e63484c4
+[PASS] 分片 #3 内容哈希与状态一致
+[PASS] 分片 #3 不可变缓存头  -- public, max-age=31536000, immutable
+[PASS] 下载端点带 attachment 文件名  -- attachment; filename="edge-000001-source-a.ts"
+[PASS] 同一地址重复下载内容完全一致
+[PASS] prepare 到 B 返回 200  -- 200
+[PASS] 状态进入 preparing/pending=b
+[PASS] B 预检给出最新序号与节目时间  -- {"checked_at": "2026-12-06T04:23:37.324Z", "ok": true, "error": null, "count": 8, "latest_seq": 7908, "latest_pdt": "2026-12-06T04:23:36Z", "window": [{"seq": 7903, "pdt": "2026-12-06T04:23:26Z"}, {"s
+… 观察 5.5s，确认准备期间旧路 A 继续出片 …
+[PASS] 准备期间旧路 A 仍在出片（新增发布≥1）  -- 新增 3 段
+[PASS] 准备期间尚未切换（active 仍 A，窗口仍全 A）
+[PASS] 准备期间 A 回源字节数持续增长  -- A bytes=472632
+[PASS] 经边缘代理暂停 B 出片  -- 200
+[PASS] commit 已排队  -- 200
+[PASS] F1 原因类型为 missing_segment  -- missing_segment
+[PASS] F1 原因文案含节目时间对齐说明  -- 新源 B 缺少紧接边界的节目整段（需要节目时间 2026-12-06T04:23:44Z，对应旧源序号 7912；已等待 1.8s）；新源清单近期节目时间：2026-12-06T04:23:36Z, 2026-12-06T04:23:38Z, 2026-12-06T04:23:40Z, 2026-12-06T04:23:42Z。可能原因：新源暂停出片、延迟过
+[PASS] F1 失败后沿用旧路 A
+[PASS] F1 边界旧路段照常发布（发布数增加）  -- 6 -> 8
+[PASS] F1 失败后清单最新段仍来自 A 且无 DISC  -- #8 a disc=False
+[PASS] 事件日志记录 switch_failed
+[PASS] 经边缘代理置 B 断线
+[PASS] F2 原因类型为 source_unreachable（断线）  -- source_unreachable
+[PASS] F2 原因文案包含 HTTP/连接错误信息  -- 无法获取新源 B 的 M3U8（宽限 1.8s 内持续失败）：HTTPStatusError: Server error '503 Service Unavailable' for url 'http://127.0.0.1:18082/hls/live.m3u8'
+For more information check: https://developer.mozilla.org/en-US/do
+[PASS] F2 失败后仍沿用 A
+[PASS] 页面状态包含可展示的错误结构
+[PASS] F3 高延迟导致 missing_segment  -- missing_segment
+[PASS] F3 仍沿用 A
+[PASS] 切换前 B 从未被边缘取过分片（仅预检清单）  -- b_segs=0 b_bytes=0
+[PASS] 成功场景 prepare 200
+[PASS] 切换生效：active=B
+[PASS] 切换后 phase 回到 serving 且无错误
+[PASS] 新源首段来自 B  -- {"edge_seq": 13, "source_id": "b", "source_seq": 7918, "pdt": "2026-12-06T04:23:56Z", "size": 108852, "size_human": "106.30 KB", "sha256": "3a110edd224754270ea4ce4d43eb26de46f9ce62fff193068ba5facad10030d4", "discontinuit
+[PASS] 新源首段紧接清单末段（edge_seq = 旧末段+1）  -- before=12 new=13
+[PASS] 新源首段标记 EXT-X-DISCONTINUITY
+[PASS] 切换后窗口序号仍连续（最近三段）  -- [11, 12, 13]
+[PASS] 边缘清单中 DISCONTINUITY 紧贴新源首段
+[PASS] 切换后 MEDIA-SEQUENCE 为新窗口最早序号
+[PASS] 旧路末段仍在最近三段窗口且位于新段之前
+[PASS] 切换事件记录 success（含 from/to/edge_seq/pdt）
+[PASS] 新源首段下载哈希与状态一致  -- 108852B
+[PASS] B 回源分片字节数恰好等于新首段大小（只取了这一片）  -- b_bytes=108852 delta=108852 seg_size=108852
+[PASS] A 累计回源字节数与分片数均为正（旧路统计持续）  -- A bytes=945264 segs=12
+[PASS] 已找到并终止源 A 进程（模拟原源离线）  -- pid=28040
+[PASS] 源 A 端口确实不可达
+[PASS] 原源离线后边缘旧分片 #1 仍可下载且内容固定  -- HTTP 200
+[PASS] 原源离线后边缘旧分片 #2 仍可下载且内容固定  -- HTTP 200
+[PASS] 原源离线后边缘旧分片 #3 仍可下载且内容固定  -- HTTP 200
+[PASS] 全部初始三段在原源离线后仍可下载  -- 3/3
+[PASS] 原源离线后边缘清单仍正常提供最近三段
+[PASS] 边缘分片已落盘保存  -- 14 个 ts 文件
+[PASS] 未知源控制返回 404
+[PASS] 未知控制动作返回 400
+[PASS] 无准备时 commit 返回 409
+
+== 各路回源分片字节数（最终） ==
+  源 A: bytes=945264 (923.11 KB) segments=12 playlist_checks=70
+  源 B: bytes=217704 (212.60 KB) segments=2 playlist_checks=46
+  边缘累计发布: 14，最新 edge_seq=#14，在播=b
+
+== 结果: 74/74 通过, 0 失败, 耗时 21.3s ==

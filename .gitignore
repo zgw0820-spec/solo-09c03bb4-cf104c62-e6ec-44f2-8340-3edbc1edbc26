@@ -1,0 +1,18 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+
+# 本地原生运行产物（脚本/日志/分片/工具）
+.run/
+.data/
+tools/
+
+# 编辑器/系统
+.vscode/
+.idea/
+.DS_Store
+
+# 测试输出
+*.log

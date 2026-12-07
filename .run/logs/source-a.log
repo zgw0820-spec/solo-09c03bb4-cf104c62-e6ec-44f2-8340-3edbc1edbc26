@@ -1,0 +1,143 @@
+/workspace/source/server.py:138: DeprecationWarning: 
+        on_event is deprecated, use lifespan event handlers instead.
+
+        Read more about it in the
+        [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+        
+  @app.on_event("startup")
+INFO:     Started server process [28040]
+INFO:     Waiting for application startup.
+2026-12-06 04:23:16,724 INFO origin: 源站 a 生产循环启动 backend=ffmpeg ffmpeg=/workspace/.venv/lib/python3.11/site-packages/imageio_ffmpeg/binaries/ffmpeg-linux-x86_64-v9.0.2
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:18081 (Press CTRL+C to quit)
+2026-12-06 04:23:17,117 INFO origin: 源站 a 出片 seq=7898 pdt=2026-12-06T04:23:16Z bytes=78772 backend=ffmpeg latency=0.0s
+2026-12-06 04:23:18,317 INFO origin: 源站 a 出片 seq=7899 pdt=2026-12-06T04:23:18Z bytes=78772 backend=ffmpeg latency=0.0s
+2026-12-06 04:23:20,326 INFO origin: 源站 a 出片 seq=7900 pdt=2026-12-06T04:23:20Z bytes=78772 backend=ffmpeg latency=0.0s
+2026-12-06 04:23:22,313 INFO origin: 源站 a 出片 seq=7901 pdt=2026-12-06T04:23:22Z bytes=78772 backend=ffmpeg latency=0.0s
+2026-12-06 04:23:24,242 INFO origin: 源站 a 出片 seq=7902 pdt=2026-12-06T04:23:24Z bytes=78772 backend=ffmpeg latency=0.0s
+2026-12-06 04:23:26,204 INFO origin: 源站 a 出片 seq=7903 pdt=2026-12-06T04:23:26Z bytes=78772 backend=ffmpeg latency=0.0s
+INFO:     127.0.0.1:59994 - "GET /healthz HTTP/1.1" 200 OK
+2026-12-06 04:23:28,221 INFO origin: 源站 a 出片 seq=7904 pdt=2026-12-06T04:23:28Z bytes=78772 backend=ffmpeg latency=0.0s
+2026-12-06 04:23:30,133 INFO origin: 源站 a 出片 seq=7905 pdt=2026-12-06T04:23:30Z bytes=78772 backend=ffmpeg latency=0.0s
+2026-12-06 04:23:32,312 INFO origin: 源站 a 出片 seq=7906 pdt=2026-12-06T04:23:32Z bytes=78772 backend=ffmpeg latency=0.0s
+INFO:     127.0.0.1:45284 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45284 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45284 - "GET /hls/seg/7906.ts HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45284 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45284 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45284 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45284 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45284 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45284 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45284 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+2026-12-06 04:23:34,245 INFO origin: 源站 a 出片 seq=7907 pdt=2026-12-06T04:23:34Z bytes=78772 backend=ffmpeg latency=0.0s
+INFO:     127.0.0.1:45284 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45284 - "GET /hls/seg/7907.ts HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45284 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45284 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45284 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45284 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45284 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45284 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45284 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45284 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+2026-12-06 04:23:36,121 INFO origin: 源站 a 出片 seq=7908 pdt=2026-12-06T04:23:36Z bytes=78772 backend=ffmpeg latency=0.0s
+INFO:     127.0.0.1:45284 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45284 - "GET /hls/seg/7908.ts HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45284 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45284 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45284 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45284 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45284 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45298 - "GET /healthz HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45298 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45284 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45284 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45284 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45284 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+2026-12-06 04:23:38,209 INFO origin: 源站 a 出片 seq=7909 pdt=2026-12-06T04:23:38Z bytes=78772 backend=ffmpeg latency=0.0s
+INFO:     127.0.0.1:45284 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45284 - "GET /hls/seg/7909.ts HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45284 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45284 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45284 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45284 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45284 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45284 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45284 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45284 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45284 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+2026-12-06 04:23:40,157 INFO origin: 源站 a 出片 seq=7910 pdt=2026-12-06T04:23:40Z bytes=78772 backend=ffmpeg latency=0.0s
+INFO:     127.0.0.1:45284 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45284 - "GET /hls/seg/7910.ts HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45284 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45284 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45284 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45284 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45284 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45284 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45284 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45284 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45284 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+2026-12-06 04:23:42,259 INFO origin: 源站 a 出片 seq=7911 pdt=2026-12-06T04:23:42Z bytes=78772 backend=ffmpeg latency=0.0s
+INFO:     127.0.0.1:45284 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45284 - "GET /hls/seg/7911.ts HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45284 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45284 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45284 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45284 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45284 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45284 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45284 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45284 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45284 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+2026-12-06 04:23:44,163 INFO origin: 源站 a 出片 seq=7912 pdt=2026-12-06T04:23:44Z bytes=78772 backend=ffmpeg latency=0.0s
+INFO:     127.0.0.1:45284 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+2026-12-06 04:23:46,288 INFO origin: 源站 a 出片 seq=7913 pdt=2026-12-06T04:23:46Z bytes=78772 backend=ffmpeg latency=0.0s
+INFO:     127.0.0.1:45284 - "GET /hls/seg/7912.ts HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45284 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45284 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45284 - "GET /hls/seg/7913.ts HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45284 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45284 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45284 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45284 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45284 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45284 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45284 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+2026-12-06 04:23:48,207 INFO origin: 源站 a 出片 seq=7914 pdt=2026-12-06T04:23:48Z bytes=78772 backend=ffmpeg latency=0.0s
+INFO:     127.0.0.1:45284 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+2026-12-06 04:23:50,116 INFO origin: 源站 a 出片 seq=7915 pdt=2026-12-06T04:23:50Z bytes=78772 backend=ffmpeg latency=0.0s
+INFO:     127.0.0.1:45284 - "GET /hls/seg/7914.ts HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45284 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45284 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45284 - "GET /hls/seg/7915.ts HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45284 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45284 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45284 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45284 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45284 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45284 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45284 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+2026-12-06 04:23:52,253 INFO origin: 源站 a 出片 seq=7916 pdt=2026-12-06T04:23:52Z bytes=78772 backend=ffmpeg latency=0.0s
+INFO:     127.0.0.1:45284 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+2026-12-06 04:23:54,277 INFO origin: 源站 a 出片 seq=7917 pdt=2026-12-06T04:23:54Z bytes=78772 backend=ffmpeg latency=0.0s
+INFO:     127.0.0.1:45284 - "GET /hls/seg/7916.ts HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45284 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45284 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45284 - "GET /hls/seg/7917.ts HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45284 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45284 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45284 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45284 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45284 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45284 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45284 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+2026-12-06 04:23:56,217 INFO origin: 源站 a 出片 seq=7918 pdt=2026-12-06T04:23:56Z bytes=78772 backend=ffmpeg latency=0.0s
+INFO:     127.0.0.1:45284 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45284 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51034 - "GET /healthz HTTP/1.1" 200 OK
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [28040]

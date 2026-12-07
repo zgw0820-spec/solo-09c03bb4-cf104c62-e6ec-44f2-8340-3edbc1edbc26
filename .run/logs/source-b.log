@@ -1,0 +1,2143 @@
+/workspace/source/server.py:138: DeprecationWarning: 
+        on_event is deprecated, use lifespan event handlers instead.
+
+        Read more about it in the
+        [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+        
+  @app.on_event("startup")
+INFO:     Started server process [28042]
+INFO:     Waiting for application startup.
+2026-12-06 04:23:16,724 INFO origin: 源站 b 生产循环启动 backend=ffmpeg ffmpeg=/workspace/.venv/lib/python3.11/site-packages/imageio_ffmpeg/binaries/ffmpeg-linux-x86_64-v9.0.2
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:18082 (Press CTRL+C to quit)
+2026-12-06 04:23:17,121 INFO origin: 源站 b 出片 seq=7898 pdt=2026-12-06T04:23:16Z bytes=108852 backend=ffmpeg latency=0.0s
+2026-12-06 04:23:18,331 INFO origin: 源站 b 出片 seq=7899 pdt=2026-12-06T04:23:18Z bytes=108852 backend=ffmpeg latency=0.0s
+2026-12-06 04:23:20,337 INFO origin: 源站 b 出片 seq=7900 pdt=2026-12-06T04:23:20Z bytes=108852 backend=ffmpeg latency=0.0s
+2026-12-06 04:23:22,330 INFO origin: 源站 b 出片 seq=7901 pdt=2026-12-06T04:23:22Z bytes=108852 backend=ffmpeg latency=0.0s
+2026-12-06 04:23:24,318 INFO origin: 源站 b 出片 seq=7902 pdt=2026-12-06T04:23:24Z bytes=108852 backend=ffmpeg latency=0.0s
+2026-12-06 04:23:26,259 INFO origin: 源站 b 出片 seq=7903 pdt=2026-12-06T04:23:26Z bytes=108852 backend=ffmpeg latency=0.0s
+INFO:     127.0.0.1:56112 - "GET /healthz HTTP/1.1" 200 OK
+2026-12-06 04:23:28,254 INFO origin: 源站 b 出片 seq=7904 pdt=2026-12-06T04:23:28Z bytes=108852 backend=ffmpeg latency=0.0s
+2026-12-06 04:23:30,216 INFO origin: 源站 b 出片 seq=7905 pdt=2026-12-06T04:23:30Z bytes=108852 backend=ffmpeg latency=0.0s
+2026-12-06 04:23:32,139 INFO origin: 源站 b 出片 seq=7906 pdt=2026-12-06T04:23:32Z bytes=108852 backend=ffmpeg latency=0.0s
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+2026-12-06 04:23:34,327 INFO origin: 源站 b 出片 seq=7907 pdt=2026-12-06T04:23:34Z bytes=108852 backend=ffmpeg latency=0.0s
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+2026-12-06 04:23:36,215 INFO origin: 源站 b 出片 seq=7908 pdt=2026-12-06T04:23:36Z bytes=108852 backend=ffmpeg latency=0.0s
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38272 - "GET /healthz HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38272 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+2026-12-06 04:23:38,090 INFO origin: 源站 b 出片 seq=7909 pdt=2026-12-06T04:23:38Z bytes=108852 backend=ffmpeg latency=0.0s
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+2026-12-06 04:23:40,250 INFO origin: 源站 b 出片 seq=7910 pdt=2026-12-06T04:23:40Z bytes=108852 backend=ffmpeg latency=0.0s
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+2026-12-06 04:23:42,153 INFO origin: 源站 b 出片 seq=7911 pdt=2026-12-06T04:23:42Z bytes=108852 backend=ffmpeg latency=0.0s
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+2026-12-06 04:23:42,838 INFO origin: 源站 b 出片开关 -> False
+INFO:     127.0.0.1:38270 - "POST /control/produce HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+2026-12-06 04:23:46,865 WARNING origin: 源站 b 断线模拟 -> True
+INFO:     127.0.0.1:38270 - "POST /control/disconnect HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 503 Service Unavailable
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 503 Service Unavailable
+2026-12-06 04:23:50,395 WARNING origin: 源站 b 断线模拟 -> False
+INFO:     127.0.0.1:38270 - "POST /control/disconnect HTTP/1.1" 200 OK
+2026-12-06 04:23:50,401 INFO origin: 源站 b 出片开关 -> True
+INFO:     127.0.0.1:38270 - "POST /control/produce HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+2026-12-06 04:23:50,645 INFO origin: 源站 b 出片 seq=7915 pdt=2026-12-06T04:23:50Z bytes=108852 backend=ffmpeg latency=0.0s
+2026-12-06 04:23:51,410 INFO origin: 源站 b 延迟 -> 5.00s
+INFO:     127.0.0.1:38270 - "POST /control/latency HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+2026-12-06 04:23:52,147 INFO origin: 源站 b 出片 seq=7916 pdt=2026-12-06T04:23:52Z bytes=108852 backend=ffmpeg latency=5.0s
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+2026-12-06 04:23:54,330 INFO origin: 源站 b 出片 seq=7917 pdt=2026-12-06T04:23:54Z bytes=108852 backend=ffmpeg latency=5.0s
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+2026-12-06 04:23:54,448 INFO origin: 源站 b 延迟 -> 0.00s
+INFO:     127.0.0.1:38270 - "POST /control/latency HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+2026-12-06 04:23:56,266 INFO origin: 源站 b 出片 seq=7918 pdt=2026-12-06T04:23:56Z bytes=108852 backend=ffmpeg latency=0.0s
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/seg/7918.ts HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+2026-12-06 04:23:58,160 INFO origin: 源站 b 出片 seq=7919 pdt=2026-12-06T04:23:58Z bytes=108852 backend=ffmpeg latency=0.0s
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/seg/7919.ts HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+2026-12-06 04:24:00,242 INFO origin: 源站 b 出片 seq=7920 pdt=2026-12-06T04:24:00Z bytes=108852 backend=ffmpeg latency=0.0s
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/seg/7920.ts HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+2026-12-06 04:24:02,137 INFO origin: 源站 b 出片 seq=7921 pdt=2026-12-06T04:24:02Z bytes=108852 backend=ffmpeg latency=0.0s
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/seg/7921.ts HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+2026-12-06 04:24:04,238 INFO origin: 源站 b 出片 seq=7922 pdt=2026-12-06T04:24:04Z bytes=108852 backend=ffmpeg latency=0.0s
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/seg/7922.ts HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+2026-12-06 04:24:06,148 INFO origin: 源站 b 出片 seq=7923 pdt=2026-12-06T04:24:06Z bytes=108852 backend=ffmpeg latency=0.0s
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/seg/7923.ts HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+2026-12-06 04:24:08,241 INFO origin: 源站 b 出片 seq=7924 pdt=2026-12-06T04:24:08Z bytes=108852 backend=ffmpeg latency=0.0s
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/seg/7924.ts HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+2026-12-06 04:24:10,134 INFO origin: 源站 b 出片 seq=7925 pdt=2026-12-06T04:24:10Z bytes=108852 backend=ffmpeg latency=0.0s
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/seg/7925.ts HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+2026-12-06 04:24:12,213 INFO origin: 源站 b 出片 seq=7926 pdt=2026-12-06T04:24:12Z bytes=108852 backend=ffmpeg latency=0.0s
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/seg/7926.ts HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+2026-12-06 04:24:14,138 INFO origin: 源站 b 出片 seq=7927 pdt=2026-12-06T04:24:14Z bytes=108852 backend=ffmpeg latency=0.0s
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/seg/7927.ts HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+2026-12-06 04:24:16,246 INFO origin: 源站 b 出片 seq=7928 pdt=2026-12-06T04:24:16Z bytes=108852 backend=ffmpeg latency=0.0s
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/seg/7928.ts HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+2026-12-06 04:24:18,133 INFO origin: 源站 b 出片 seq=7929 pdt=2026-12-06T04:24:18Z bytes=108852 backend=ffmpeg latency=0.0s
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/seg/7929.ts HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+2026-12-06 04:24:20,261 INFO origin: 源站 b 出片 seq=7930 pdt=2026-12-06T04:24:20Z bytes=108852 backend=ffmpeg latency=0.0s
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/seg/7930.ts HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+2026-12-06 04:24:22,351 INFO origin: 源站 b 出片 seq=7931 pdt=2026-12-06T04:24:22Z bytes=108852 backend=ffmpeg latency=0.0s
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/seg/7931.ts HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+2026-12-06 04:24:24,538 INFO origin: 源站 b 出片 seq=7932 pdt=2026-12-06T04:24:24Z bytes=108852 backend=ffmpeg latency=0.0s
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/seg/7932.ts HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+2026-12-06 04:24:26,455 INFO origin: 源站 b 出片 seq=7933 pdt=2026-12-06T04:24:26Z bytes=108852 backend=ffmpeg latency=0.0s
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/seg/7933.ts HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+2026-12-06 04:24:28,218 INFO origin: 源站 b 出片 seq=7934 pdt=2026-12-06T04:24:28Z bytes=108852 backend=ffmpeg latency=0.0s
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/seg/7934.ts HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+2026-12-06 04:24:30,239 INFO origin: 源站 b 出片 seq=7935 pdt=2026-12-06T04:24:30Z bytes=108852 backend=ffmpeg latency=0.0s
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/seg/7935.ts HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+2026-12-06 04:24:32,150 INFO origin: 源站 b 出片 seq=7936 pdt=2026-12-06T04:24:32Z bytes=108852 backend=ffmpeg latency=0.0s
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/seg/7936.ts HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+2026-12-06 04:24:34,262 INFO origin: 源站 b 出片 seq=7937 pdt=2026-12-06T04:24:34Z bytes=108852 backend=ffmpeg latency=0.0s
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/seg/7937.ts HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+2026-12-06 04:24:36,142 INFO origin: 源站 b 出片 seq=7938 pdt=2026-12-06T04:24:36Z bytes=108852 backend=ffmpeg latency=0.0s
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/seg/7938.ts HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+2026-12-06 04:24:38,235 INFO origin: 源站 b 出片 seq=7939 pdt=2026-12-06T04:24:38Z bytes=108852 backend=ffmpeg latency=0.0s
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/seg/7939.ts HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+2026-12-06 04:24:40,112 INFO origin: 源站 b 出片 seq=7940 pdt=2026-12-06T04:24:40Z bytes=108852 backend=ffmpeg latency=0.0s
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/seg/7940.ts HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+2026-12-06 04:24:42,230 INFO origin: 源站 b 出片 seq=7941 pdt=2026-12-06T04:24:42Z bytes=108852 backend=ffmpeg latency=0.0s
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/seg/7941.ts HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+2026-12-06 04:24:44,147 INFO origin: 源站 b 出片 seq=7942 pdt=2026-12-06T04:24:44Z bytes=108852 backend=ffmpeg latency=0.0s
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/seg/7942.ts HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+2026-12-06 04:24:46,234 INFO origin: 源站 b 出片 seq=7943 pdt=2026-12-06T04:24:46Z bytes=108852 backend=ffmpeg latency=0.0s
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/seg/7943.ts HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+2026-12-06 04:24:48,135 INFO origin: 源站 b 出片 seq=7944 pdt=2026-12-06T04:24:48Z bytes=108852 backend=ffmpeg latency=0.0s
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/seg/7944.ts HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+2026-12-06 04:24:50,250 INFO origin: 源站 b 出片 seq=7945 pdt=2026-12-06T04:24:50Z bytes=108852 backend=ffmpeg latency=0.0s
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/seg/7945.ts HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+2026-12-06 04:24:52,163 INFO origin: 源站 b 出片 seq=7946 pdt=2026-12-06T04:24:52Z bytes=108852 backend=ffmpeg latency=0.0s
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/seg/7946.ts HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+2026-12-06 04:24:54,307 INFO origin: 源站 b 出片 seq=7947 pdt=2026-12-06T04:24:54Z bytes=108852 backend=ffmpeg latency=0.0s
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/seg/7947.ts HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+2026-12-06 04:24:56,219 INFO origin: 源站 b 出片 seq=7948 pdt=2026-12-06T04:24:56Z bytes=108852 backend=ffmpeg latency=0.0s
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/seg/7948.ts HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+2026-12-06 04:24:58,162 INFO origin: 源站 b 出片 seq=7949 pdt=2026-12-06T04:24:58Z bytes=108852 backend=ffmpeg latency=0.0s
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/seg/7949.ts HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+2026-12-06 04:25:00,276 INFO origin: 源站 b 出片 seq=7950 pdt=2026-12-06T04:25:00Z bytes=108852 backend=ffmpeg latency=0.0s
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/seg/7950.ts HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+2026-12-06 04:25:02,149 INFO origin: 源站 b 出片 seq=7951 pdt=2026-12-06T04:25:02Z bytes=108852 backend=ffmpeg latency=0.0s
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/seg/7951.ts HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+2026-12-06 04:25:04,231 INFO origin: 源站 b 出片 seq=7952 pdt=2026-12-06T04:25:04Z bytes=108852 backend=ffmpeg latency=0.0s
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/seg/7952.ts HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+2026-12-06 04:25:06,118 INFO origin: 源站 b 出片 seq=7953 pdt=2026-12-06T04:25:06Z bytes=108852 backend=ffmpeg latency=0.0s
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/seg/7953.ts HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+2026-12-06 04:25:08,285 INFO origin: 源站 b 出片 seq=7954 pdt=2026-12-06T04:25:08Z bytes=108852 backend=ffmpeg latency=0.0s
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/seg/7954.ts HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+2026-12-06 04:25:10,174 INFO origin: 源站 b 出片 seq=7955 pdt=2026-12-06T04:25:10Z bytes=108852 backend=ffmpeg latency=0.0s
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/seg/7955.ts HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+2026-12-06 04:25:12,223 INFO origin: 源站 b 出片 seq=7956 pdt=2026-12-06T04:25:12Z bytes=108852 backend=ffmpeg latency=0.0s
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/seg/7956.ts HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+2026-12-06 04:25:14,130 INFO origin: 源站 b 出片 seq=7957 pdt=2026-12-06T04:25:14Z bytes=108852 backend=ffmpeg latency=0.0s
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/seg/7957.ts HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+2026-12-06 04:25:16,295 INFO origin: 源站 b 出片 seq=7958 pdt=2026-12-06T04:25:16Z bytes=108852 backend=ffmpeg latency=0.0s
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/seg/7958.ts HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+2026-12-06 04:25:18,212 INFO origin: 源站 b 出片 seq=7959 pdt=2026-12-06T04:25:18Z bytes=108852 backend=ffmpeg latency=0.0s
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/seg/7959.ts HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+2026-12-06 04:25:20,102 INFO origin: 源站 b 出片 seq=7960 pdt=2026-12-06T04:25:20Z bytes=108852 backend=ffmpeg latency=0.0s
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/seg/7960.ts HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+2026-12-06 04:25:22,207 INFO origin: 源站 b 出片 seq=7961 pdt=2026-12-06T04:25:22Z bytes=108852 backend=ffmpeg latency=0.0s
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/seg/7961.ts HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+2026-12-06 04:25:24,108 INFO origin: 源站 b 出片 seq=7962 pdt=2026-12-06T04:25:24Z bytes=108852 backend=ffmpeg latency=0.0s
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/seg/7962.ts HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+2026-12-06 04:25:26,204 INFO origin: 源站 b 出片 seq=7963 pdt=2026-12-06T04:25:26Z bytes=108852 backend=ffmpeg latency=0.0s
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/seg/7963.ts HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+2026-12-06 04:25:28,112 INFO origin: 源站 b 出片 seq=7964 pdt=2026-12-06T04:25:28Z bytes=108852 backend=ffmpeg latency=0.0s
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/seg/7964.ts HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+2026-12-06 04:25:30,198 INFO origin: 源站 b 出片 seq=7965 pdt=2026-12-06T04:25:30Z bytes=108852 backend=ffmpeg latency=0.0s
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/seg/7965.ts HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+2026-12-06 04:25:32,286 INFO origin: 源站 b 出片 seq=7966 pdt=2026-12-06T04:25:32Z bytes=108852 backend=ffmpeg latency=0.0s
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/seg/7966.ts HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+2026-12-06 04:25:34,167 INFO origin: 源站 b 出片 seq=7967 pdt=2026-12-06T04:25:34Z bytes=108852 backend=ffmpeg latency=0.0s
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/seg/7967.ts HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+2026-12-06 04:25:36,250 INFO origin: 源站 b 出片 seq=7968 pdt=2026-12-06T04:25:36Z bytes=108852 backend=ffmpeg latency=0.0s
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/seg/7968.ts HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+2026-12-06 04:25:38,124 INFO origin: 源站 b 出片 seq=7969 pdt=2026-12-06T04:25:38Z bytes=108852 backend=ffmpeg latency=0.0s
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/seg/7969.ts HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+2026-12-06 04:25:40,220 INFO origin: 源站 b 出片 seq=7970 pdt=2026-12-06T04:25:40Z bytes=108852 backend=ffmpeg latency=0.0s
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/seg/7970.ts HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+2026-12-06 04:25:42,181 INFO origin: 源站 b 出片 seq=7971 pdt=2026-12-06T04:25:42Z bytes=108852 backend=ffmpeg latency=0.0s
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/seg/7971.ts HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+2026-12-06 04:25:44,332 INFO origin: 源站 b 出片 seq=7972 pdt=2026-12-06T04:25:44Z bytes=108852 backend=ffmpeg latency=0.0s
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/seg/7972.ts HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+2026-12-06 04:25:46,259 INFO origin: 源站 b 出片 seq=7973 pdt=2026-12-06T04:25:46Z bytes=108852 backend=ffmpeg latency=0.0s
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/seg/7973.ts HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+2026-12-06 04:25:48,177 INFO origin: 源站 b 出片 seq=7974 pdt=2026-12-06T04:25:48Z bytes=108852 backend=ffmpeg latency=0.0s
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/seg/7974.ts HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+2026-12-06 04:25:50,291 INFO origin: 源站 b 出片 seq=7975 pdt=2026-12-06T04:25:50Z bytes=108852 backend=ffmpeg latency=0.0s
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/seg/7975.ts HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+2026-12-06 04:25:52,195 INFO origin: 源站 b 出片 seq=7976 pdt=2026-12-06T04:25:52Z bytes=108852 backend=ffmpeg latency=0.0s
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/seg/7976.ts HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+2026-12-06 04:25:54,286 INFO origin: 源站 b 出片 seq=7977 pdt=2026-12-06T04:25:54Z bytes=108852 backend=ffmpeg latency=0.0s
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/seg/7977.ts HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+2026-12-06 04:25:56,179 INFO origin: 源站 b 出片 seq=7978 pdt=2026-12-06T04:25:56Z bytes=108852 backend=ffmpeg latency=0.0s
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/seg/7978.ts HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+2026-12-06 04:25:58,275 INFO origin: 源站 b 出片 seq=7979 pdt=2026-12-06T04:25:58Z bytes=108852 backend=ffmpeg latency=0.0s
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/seg/7979.ts HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+2026-12-06 04:26:00,177 INFO origin: 源站 b 出片 seq=7980 pdt=2026-12-06T04:26:00Z bytes=108852 backend=ffmpeg latency=0.0s
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/seg/7980.ts HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+2026-12-06 04:26:02,254 INFO origin: 源站 b 出片 seq=7981 pdt=2026-12-06T04:26:02Z bytes=108852 backend=ffmpeg latency=0.0s
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/seg/7981.ts HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+2026-12-06 04:26:04,140 INFO origin: 源站 b 出片 seq=7982 pdt=2026-12-06T04:26:04Z bytes=108852 backend=ffmpeg latency=0.0s
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/seg/7982.ts HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+2026-12-06 04:26:06,276 INFO origin: 源站 b 出片 seq=7983 pdt=2026-12-06T04:26:06Z bytes=108852 backend=ffmpeg latency=0.0s
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/seg/7983.ts HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+2026-12-06 04:26:08,187 INFO origin: 源站 b 出片 seq=7984 pdt=2026-12-06T04:26:08Z bytes=108852 backend=ffmpeg latency=0.0s
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/seg/7984.ts HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+2026-12-06 04:26:10,268 INFO origin: 源站 b 出片 seq=7985 pdt=2026-12-06T04:26:10Z bytes=108852 backend=ffmpeg latency=0.0s
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/seg/7985.ts HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+2026-12-06 04:26:12,209 INFO origin: 源站 b 出片 seq=7986 pdt=2026-12-06T04:26:12Z bytes=108852 backend=ffmpeg latency=0.0s
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/seg/7986.ts HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+2026-12-06 04:26:14,151 INFO origin: 源站 b 出片 seq=7987 pdt=2026-12-06T04:26:14Z bytes=108852 backend=ffmpeg latency=0.0s
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/seg/7987.ts HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+2026-12-06 04:26:16,285 INFO origin: 源站 b 出片 seq=7988 pdt=2026-12-06T04:26:16Z bytes=108852 backend=ffmpeg latency=0.0s
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/seg/7988.ts HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+2026-12-06 04:26:18,263 INFO origin: 源站 b 出片 seq=7989 pdt=2026-12-06T04:26:18Z bytes=108852 backend=ffmpeg latency=0.0s
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/seg/7989.ts HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+2026-12-06 04:26:20,143 INFO origin: 源站 b 出片 seq=7990 pdt=2026-12-06T04:26:20Z bytes=108852 backend=ffmpeg latency=0.0s
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/seg/7990.ts HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+2026-12-06 04:26:22,243 INFO origin: 源站 b 出片 seq=7991 pdt=2026-12-06T04:26:22Z bytes=108852 backend=ffmpeg latency=0.0s
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/seg/7991.ts HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+2026-12-06 04:26:24,141 INFO origin: 源站 b 出片 seq=7992 pdt=2026-12-06T04:26:24Z bytes=108852 backend=ffmpeg latency=0.0s
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/seg/7992.ts HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+2026-12-06 04:26:26,239 INFO origin: 源站 b 出片 seq=7993 pdt=2026-12-06T04:26:26Z bytes=108852 backend=ffmpeg latency=0.0s
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/seg/7993.ts HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+2026-12-06 04:26:28,153 INFO origin: 源站 b 出片 seq=7994 pdt=2026-12-06T04:26:28Z bytes=108852 backend=ffmpeg latency=0.0s
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/seg/7994.ts HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+2026-12-06 04:26:30,234 INFO origin: 源站 b 出片 seq=7995 pdt=2026-12-06T04:26:30Z bytes=108852 backend=ffmpeg latency=0.0s
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/seg/7995.ts HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+2026-12-06 04:26:32,139 INFO origin: 源站 b 出片 seq=7996 pdt=2026-12-06T04:26:32Z bytes=108852 backend=ffmpeg latency=0.0s
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/seg/7996.ts HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+2026-12-06 04:26:34,218 INFO origin: 源站 b 出片 seq=7997 pdt=2026-12-06T04:26:34Z bytes=108852 backend=ffmpeg latency=0.0s
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/seg/7997.ts HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+2026-12-06 04:26:36,097 INFO origin: 源站 b 出片 seq=7998 pdt=2026-12-06T04:26:36Z bytes=108852 backend=ffmpeg latency=0.0s
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/seg/7998.ts HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+2026-12-06 04:26:38,184 INFO origin: 源站 b 出片 seq=7999 pdt=2026-12-06T04:26:38Z bytes=108852 backend=ffmpeg latency=0.0s
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/seg/7999.ts HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+2026-12-06 04:26:40,270 INFO origin: 源站 b 出片 seq=8000 pdt=2026-12-06T04:26:40Z bytes=108852 backend=ffmpeg latency=0.0s
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/seg/8000.ts HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+2026-12-06 04:26:42,172 INFO origin: 源站 b 出片 seq=8001 pdt=2026-12-06T04:26:42Z bytes=108852 backend=ffmpeg latency=0.0s
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/seg/8001.ts HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+2026-12-06 04:26:44,258 INFO origin: 源站 b 出片 seq=8002 pdt=2026-12-06T04:26:44Z bytes=108852 backend=ffmpeg latency=0.0s
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/seg/8002.ts HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+2026-12-06 04:26:46,148 INFO origin: 源站 b 出片 seq=8003 pdt=2026-12-06T04:26:46Z bytes=108852 backend=ffmpeg latency=0.0s
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/seg/8003.ts HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+2026-12-06 04:26:48,241 INFO origin: 源站 b 出片 seq=8004 pdt=2026-12-06T04:26:48Z bytes=108852 backend=ffmpeg latency=0.0s
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/seg/8004.ts HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+2026-12-06 04:26:50,123 INFO origin: 源站 b 出片 seq=8005 pdt=2026-12-06T04:26:50Z bytes=108852 backend=ffmpeg latency=0.0s
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/seg/8005.ts HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+2026-12-06 04:26:52,220 INFO origin: 源站 b 出片 seq=8006 pdt=2026-12-06T04:26:52Z bytes=108852 backend=ffmpeg latency=0.0s
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/seg/8006.ts HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+2026-12-06 04:26:54,097 INFO origin: 源站 b 出片 seq=8007 pdt=2026-12-06T04:26:54Z bytes=108852 backend=ffmpeg latency=0.0s
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/seg/8007.ts HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+2026-12-06 04:26:56,188 INFO origin: 源站 b 出片 seq=8008 pdt=2026-12-06T04:26:56Z bytes=108852 backend=ffmpeg latency=0.0s
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/seg/8008.ts HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+2026-12-06 04:26:58,377 INFO origin: 源站 b 出片 seq=8009 pdt=2026-12-06T04:26:58Z bytes=108852 backend=ffmpeg latency=0.0s
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/seg/8009.ts HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+2026-12-06 04:27:00,304 INFO origin: 源站 b 出片 seq=8010 pdt=2026-12-06T04:27:00Z bytes=108852 backend=ffmpeg latency=0.0s
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/seg/8010.ts HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+2026-12-06 04:27:02,279 INFO origin: 源站 b 出片 seq=8011 pdt=2026-12-06T04:27:02Z bytes=108852 backend=ffmpeg latency=0.0s
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/seg/8011.ts HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+2026-12-06 04:27:04,189 INFO origin: 源站 b 出片 seq=8012 pdt=2026-12-06T04:27:04Z bytes=108852 backend=ffmpeg latency=0.0s
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/seg/8012.ts HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+2026-12-06 04:27:06,278 INFO origin: 源站 b 出片 seq=8013 pdt=2026-12-06T04:27:06Z bytes=108852 backend=ffmpeg latency=0.0s
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/seg/8013.ts HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+2026-12-06 04:27:08,156 INFO origin: 源站 b 出片 seq=8014 pdt=2026-12-06T04:27:08Z bytes=108852 backend=ffmpeg latency=0.0s
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/seg/8014.ts HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+2026-12-06 04:27:10,252 INFO origin: 源站 b 出片 seq=8015 pdt=2026-12-06T04:27:10Z bytes=108852 backend=ffmpeg latency=0.0s
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/seg/8015.ts HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+2026-12-06 04:27:12,184 INFO origin: 源站 b 出片 seq=8016 pdt=2026-12-06T04:27:12Z bytes=108852 backend=ffmpeg latency=0.0s
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/seg/8016.ts HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+2026-12-06 04:27:14,303 INFO origin: 源站 b 出片 seq=8017 pdt=2026-12-06T04:27:14Z bytes=108852 backend=ffmpeg latency=0.0s
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/seg/8017.ts HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+2026-12-06 04:27:16,207 INFO origin: 源站 b 出片 seq=8018 pdt=2026-12-06T04:27:16Z bytes=108852 backend=ffmpeg latency=0.0s
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/seg/8018.ts HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+2026-12-06 04:27:18,113 INFO origin: 源站 b 出片 seq=8019 pdt=2026-12-06T04:27:18Z bytes=108852 backend=ffmpeg latency=0.0s
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/seg/8019.ts HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+2026-12-06 04:27:20,234 INFO origin: 源站 b 出片 seq=8020 pdt=2026-12-06T04:27:20Z bytes=108852 backend=ffmpeg latency=0.0s
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/seg/8020.ts HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+2026-12-06 04:27:22,116 INFO origin: 源站 b 出片 seq=8021 pdt=2026-12-06T04:27:22Z bytes=108852 backend=ffmpeg latency=0.0s
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/seg/8021.ts HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+2026-12-06 04:27:24,193 INFO origin: 源站 b 出片 seq=8022 pdt=2026-12-06T04:27:24Z bytes=108852 backend=ffmpeg latency=0.0s
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/seg/8022.ts HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+2026-12-06 04:27:26,310 INFO origin: 源站 b 出片 seq=8023 pdt=2026-12-06T04:27:26Z bytes=108852 backend=ffmpeg latency=0.0s
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/seg/8023.ts HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+2026-12-06 04:27:28,211 INFO origin: 源站 b 出片 seq=8024 pdt=2026-12-06T04:27:28Z bytes=108852 backend=ffmpeg latency=0.0s
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/seg/8024.ts HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+2026-12-06 04:27:30,185 INFO origin: 源站 b 出片 seq=8025 pdt=2026-12-06T04:27:30Z bytes=108852 backend=ffmpeg latency=0.0s
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/seg/8025.ts HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+2026-12-06 04:27:32,323 INFO origin: 源站 b 出片 seq=8026 pdt=2026-12-06T04:27:32Z bytes=108852 backend=ffmpeg latency=0.0s
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/seg/8026.ts HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+2026-12-06 04:27:34,274 INFO origin: 源站 b 出片 seq=8027 pdt=2026-12-06T04:27:34Z bytes=108852 backend=ffmpeg latency=0.0s
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/seg/8027.ts HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+2026-12-06 04:27:36,168 INFO origin: 源站 b 出片 seq=8028 pdt=2026-12-06T04:27:36Z bytes=108852 backend=ffmpeg latency=0.0s
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/seg/8028.ts HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+2026-12-06 04:27:38,260 INFO origin: 源站 b 出片 seq=8029 pdt=2026-12-06T04:27:38Z bytes=108852 backend=ffmpeg latency=0.0s
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/seg/8029.ts HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+2026-12-06 04:27:40,204 INFO origin: 源站 b 出片 seq=8030 pdt=2026-12-06T04:27:40Z bytes=108852 backend=ffmpeg latency=0.0s
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/seg/8030.ts HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+2026-12-06 04:27:42,117 INFO origin: 源站 b 出片 seq=8031 pdt=2026-12-06T04:27:42Z bytes=108852 backend=ffmpeg latency=0.0s
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/seg/8031.ts HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+2026-12-06 04:27:44,208 INFO origin: 源站 b 出片 seq=8032 pdt=2026-12-06T04:27:44Z bytes=108852 backend=ffmpeg latency=0.0s
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/seg/8032.ts HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+2026-12-06 04:27:46,100 INFO origin: 源站 b 出片 seq=8033 pdt=2026-12-06T04:27:46Z bytes=108852 backend=ffmpeg latency=0.0s
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/seg/8033.ts HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+2026-12-06 04:27:48,187 INFO origin: 源站 b 出片 seq=8034 pdt=2026-12-06T04:27:48Z bytes=108852 backend=ffmpeg latency=0.0s
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/seg/8034.ts HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+2026-12-06 04:27:50,293 INFO origin: 源站 b 出片 seq=8035 pdt=2026-12-06T04:27:50Z bytes=108852 backend=ffmpeg latency=0.0s
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/seg/8035.ts HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+2026-12-06 04:27:52,170 INFO origin: 源站 b 出片 seq=8036 pdt=2026-12-06T04:27:52Z bytes=108852 backend=ffmpeg latency=0.0s
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/seg/8036.ts HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+2026-12-06 04:27:54,247 INFO origin: 源站 b 出片 seq=8037 pdt=2026-12-06T04:27:54Z bytes=108852 backend=ffmpeg latency=0.0s
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/seg/8037.ts HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+2026-12-06 04:27:56,159 INFO origin: 源站 b 出片 seq=8038 pdt=2026-12-06T04:27:56Z bytes=108852 backend=ffmpeg latency=0.0s
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/seg/8038.ts HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+2026-12-06 04:27:58,262 INFO origin: 源站 b 出片 seq=8039 pdt=2026-12-06T04:27:58Z bytes=108852 backend=ffmpeg latency=0.0s
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/seg/8039.ts HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+2026-12-06 04:28:00,151 INFO origin: 源站 b 出片 seq=8040 pdt=2026-12-06T04:28:00Z bytes=108852 backend=ffmpeg latency=0.0s
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/seg/8040.ts HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+2026-12-06 04:28:02,237 INFO origin: 源站 b 出片 seq=8041 pdt=2026-12-06T04:28:02Z bytes=108852 backend=ffmpeg latency=0.0s
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/seg/8041.ts HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+2026-12-06 04:28:04,113 INFO origin: 源站 b 出片 seq=8042 pdt=2026-12-06T04:28:04Z bytes=108852 backend=ffmpeg latency=0.0s
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/seg/8042.ts HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+2026-12-06 04:28:06,208 INFO origin: 源站 b 出片 seq=8043 pdt=2026-12-06T04:28:06Z bytes=108852 backend=ffmpeg latency=0.0s
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/seg/8043.ts HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+2026-12-06 04:28:08,083 INFO origin: 源站 b 出片 seq=8044 pdt=2026-12-06T04:28:08Z bytes=108852 backend=ffmpeg latency=0.0s
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/seg/8044.ts HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+2026-12-06 04:28:10,190 INFO origin: 源站 b 出片 seq=8045 pdt=2026-12-06T04:28:10Z bytes=108852 backend=ffmpeg latency=0.0s
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/seg/8045.ts HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+2026-12-06 04:28:12,264 INFO origin: 源站 b 出片 seq=8046 pdt=2026-12-06T04:28:12Z bytes=108852 backend=ffmpeg latency=0.0s
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/seg/8046.ts HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+2026-12-06 04:28:14,156 INFO origin: 源站 b 出片 seq=8047 pdt=2026-12-06T04:28:14Z bytes=108852 backend=ffmpeg latency=0.0s
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/seg/8047.ts HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+2026-12-06 04:28:16,241 INFO origin: 源站 b 出片 seq=8048 pdt=2026-12-06T04:28:16Z bytes=108852 backend=ffmpeg latency=0.0s
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/seg/8048.ts HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+2026-12-06 04:28:18,145 INFO origin: 源站 b 出片 seq=8049 pdt=2026-12-06T04:28:18Z bytes=108852 backend=ffmpeg latency=0.0s
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/seg/8049.ts HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+2026-12-06 04:28:20,285 INFO origin: 源站 b 出片 seq=8050 pdt=2026-12-06T04:28:20Z bytes=108852 backend=ffmpeg latency=0.0s
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/seg/8050.ts HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+2026-12-06 04:28:22,195 INFO origin: 源站 b 出片 seq=8051 pdt=2026-12-06T04:28:22Z bytes=108852 backend=ffmpeg latency=0.0s
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/seg/8051.ts HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+2026-12-06 04:28:24,321 INFO origin: 源站 b 出片 seq=8052 pdt=2026-12-06T04:28:24Z bytes=108852 backend=ffmpeg latency=0.0s
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/seg/8052.ts HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+2026-12-06 04:28:26,217 INFO origin: 源站 b 出片 seq=8053 pdt=2026-12-06T04:28:26Z bytes=108852 backend=ffmpeg latency=0.0s
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/seg/8053.ts HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+2026-12-06 04:28:28,135 INFO origin: 源站 b 出片 seq=8054 pdt=2026-12-06T04:28:28Z bytes=108852 backend=ffmpeg latency=0.0s
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/seg/8054.ts HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+2026-12-06 04:28:30,213 INFO origin: 源站 b 出片 seq=8055 pdt=2026-12-06T04:28:30Z bytes=108852 backend=ffmpeg latency=0.0s
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/seg/8055.ts HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+2026-12-06 04:28:32,136 INFO origin: 源站 b 出片 seq=8056 pdt=2026-12-06T04:28:32Z bytes=108852 backend=ffmpeg latency=0.0s
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/seg/8056.ts HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+2026-12-06 04:28:34,230 INFO origin: 源站 b 出片 seq=8057 pdt=2026-12-06T04:28:34Z bytes=108852 backend=ffmpeg latency=0.0s
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/seg/8057.ts HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+2026-12-06 04:28:36,106 INFO origin: 源站 b 出片 seq=8058 pdt=2026-12-06T04:28:36Z bytes=108852 backend=ffmpeg latency=0.0s
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/seg/8058.ts HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+2026-12-06 04:28:38,226 INFO origin: 源站 b 出片 seq=8059 pdt=2026-12-06T04:28:38Z bytes=108852 backend=ffmpeg latency=0.0s
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/seg/8059.ts HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+2026-12-06 04:28:40,122 INFO origin: 源站 b 出片 seq=8060 pdt=2026-12-06T04:28:40Z bytes=108852 backend=ffmpeg latency=0.0s
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/seg/8060.ts HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+2026-12-06 04:28:42,207 INFO origin: 源站 b 出片 seq=8061 pdt=2026-12-06T04:28:42Z bytes=108852 backend=ffmpeg latency=0.0s
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/seg/8061.ts HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+2026-12-06 04:28:44,111 INFO origin: 源站 b 出片 seq=8062 pdt=2026-12-06T04:28:44Z bytes=108852 backend=ffmpeg latency=0.0s
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/seg/8062.ts HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+2026-12-06 04:28:46,205 INFO origin: 源站 b 出片 seq=8063 pdt=2026-12-06T04:28:46Z bytes=108852 backend=ffmpeg latency=0.0s
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/seg/8063.ts HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+2026-12-06 04:28:48,082 INFO origin: 源站 b 出片 seq=8064 pdt=2026-12-06T04:28:48Z bytes=108852 backend=ffmpeg latency=0.0s
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/seg/8064.ts HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+2026-12-06 04:28:50,155 INFO origin: 源站 b 出片 seq=8065 pdt=2026-12-06T04:28:50Z bytes=108852 backend=ffmpeg latency=0.0s
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/seg/8065.ts HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+2026-12-06 04:28:52,233 INFO origin: 源站 b 出片 seq=8066 pdt=2026-12-06T04:28:52Z bytes=108852 backend=ffmpeg latency=0.0s
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/seg/8066.ts HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+2026-12-06 04:28:54,123 INFO origin: 源站 b 出片 seq=8067 pdt=2026-12-06T04:28:54Z bytes=108852 backend=ffmpeg latency=0.0s
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/seg/8067.ts HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+2026-12-06 04:28:56,205 INFO origin: 源站 b 出片 seq=8068 pdt=2026-12-06T04:28:56Z bytes=108852 backend=ffmpeg latency=0.0s
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/seg/8068.ts HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+2026-12-06 04:28:58,088 INFO origin: 源站 b 出片 seq=8069 pdt=2026-12-06T04:28:58Z bytes=108852 backend=ffmpeg latency=0.0s
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/seg/8069.ts HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+2026-12-06 04:29:00,170 INFO origin: 源站 b 出片 seq=8070 pdt=2026-12-06T04:29:00Z bytes=108852 backend=ffmpeg latency=0.0s
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/seg/8070.ts HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+2026-12-06 04:29:02,248 INFO origin: 源站 b 出片 seq=8071 pdt=2026-12-06T04:29:02Z bytes=108852 backend=ffmpeg latency=0.0s
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/seg/8071.ts HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+2026-12-06 04:29:04,148 INFO origin: 源站 b 出片 seq=8072 pdt=2026-12-06T04:29:04Z bytes=108852 backend=ffmpeg latency=0.0s
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/seg/8072.ts HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+2026-12-06 04:29:06,248 INFO origin: 源站 b 出片 seq=8073 pdt=2026-12-06T04:29:06Z bytes=108852 backend=ffmpeg latency=0.0s
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/seg/8073.ts HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+2026-12-06 04:29:08,123 INFO origin: 源站 b 出片 seq=8074 pdt=2026-12-06T04:29:08Z bytes=108852 backend=ffmpeg latency=0.0s
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/seg/8074.ts HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+2026-12-06 04:29:10,229 INFO origin: 源站 b 出片 seq=8075 pdt=2026-12-06T04:29:10Z bytes=108852 backend=ffmpeg latency=0.0s
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/seg/8075.ts HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+2026-12-06 04:29:12,109 INFO origin: 源站 b 出片 seq=8076 pdt=2026-12-06T04:29:12Z bytes=108852 backend=ffmpeg latency=0.0s
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/seg/8076.ts HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+2026-12-06 04:29:14,230 INFO origin: 源站 b 出片 seq=8077 pdt=2026-12-06T04:29:14Z bytes=108852 backend=ffmpeg latency=0.0s
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/seg/8077.ts HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+2026-12-06 04:29:16,110 INFO origin: 源站 b 出片 seq=8078 pdt=2026-12-06T04:29:16Z bytes=108852 backend=ffmpeg latency=0.0s
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/seg/8078.ts HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+2026-12-06 04:29:18,186 INFO origin: 源站 b 出片 seq=8079 pdt=2026-12-06T04:29:18Z bytes=108852 backend=ffmpeg latency=0.0s
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/seg/8079.ts HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+2026-12-06 04:29:20,266 INFO origin: 源站 b 出片 seq=8080 pdt=2026-12-06T04:29:20Z bytes=108852 backend=ffmpeg latency=0.0s
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/seg/8080.ts HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+2026-12-06 04:29:22,146 INFO origin: 源站 b 出片 seq=8081 pdt=2026-12-06T04:29:22Z bytes=108852 backend=ffmpeg latency=0.0s
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/seg/8081.ts HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+2026-12-06 04:29:24,235 INFO origin: 源站 b 出片 seq=8082 pdt=2026-12-06T04:29:24Z bytes=108852 backend=ffmpeg latency=0.0s
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/seg/8082.ts HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+2026-12-06 04:29:26,129 INFO origin: 源站 b 出片 seq=8083 pdt=2026-12-06T04:29:26Z bytes=108852 backend=ffmpeg latency=0.0s
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/seg/8083.ts HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+2026-12-06 04:29:28,228 INFO origin: 源站 b 出片 seq=8084 pdt=2026-12-06T04:29:28Z bytes=108852 backend=ffmpeg latency=0.0s
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/seg/8084.ts HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+2026-12-06 04:29:30,130 INFO origin: 源站 b 出片 seq=8085 pdt=2026-12-06T04:29:30Z bytes=108852 backend=ffmpeg latency=0.0s
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/seg/8085.ts HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+2026-12-06 04:29:32,262 INFO origin: 源站 b 出片 seq=8086 pdt=2026-12-06T04:29:32Z bytes=108852 backend=ffmpeg latency=0.0s
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/seg/8086.ts HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+2026-12-06 04:29:34,147 INFO origin: 源站 b 出片 seq=8087 pdt=2026-12-06T04:29:34Z bytes=108852 backend=ffmpeg latency=0.0s
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/seg/8087.ts HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+2026-12-06 04:29:36,233 INFO origin: 源站 b 出片 seq=8088 pdt=2026-12-06T04:29:36Z bytes=108852 backend=ffmpeg latency=0.0s
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/seg/8088.ts HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+2026-12-06 04:29:38,107 INFO origin: 源站 b 出片 seq=8089 pdt=2026-12-06T04:29:38Z bytes=108852 backend=ffmpeg latency=0.0s
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/seg/8089.ts HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+2026-12-06 04:29:40,210 INFO origin: 源站 b 出片 seq=8090 pdt=2026-12-06T04:29:40Z bytes=108852 backend=ffmpeg latency=0.0s
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/seg/8090.ts HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /control/state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38270 - "GET /hls/live.m3u8 HTTP/1.1" 200 OK
+INFO:     Shutting down
+2026-12-06 04:29:42,142 INFO origin: 源站 b 出片 seq=8091 pdt=2026-12-06T04:29:42Z bytes=108852 backend=ffmpeg latency=0.0s
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [28042]

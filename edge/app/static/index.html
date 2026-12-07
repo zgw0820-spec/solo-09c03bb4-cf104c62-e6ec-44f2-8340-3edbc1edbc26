@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HLS 边缘切流值班台 · 编码器检修换源</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+  <script src="/static/vendor/hls.min.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">📡</span>
+      <div>
+        <h1>HLS 边缘切流值班台</h1>
+        <p class="subtitle">编码器检修前更换 HLS 源站 · 两秒整段 · 边界对齐 + DISCONTINUITY</p>
+      </div>
+    </div>
+    <div class="top-status">
+      <div id="edge-badge" class="badge badge-idle">边缘启动中…</div>
+      <div id="clock" class="clock">--:--:--</div>
+    </div>
+  </header>
+
+  <main class="layout">
+    <!-- 左列：源站控制与统计 -->
+    <section class="col col-sources">
+      <h2 class="section-title">① 两路源站（本地双源）</h2>
+      <div id="source-cards" class="source-cards"></div>
+
+      <div class="panel hint-panel">
+        <h3>源站控制说明</h3>
+        <ul>
+          <li><b>出片开关</b>：停止后该源不再产生新的 2 秒整段（已产出分片仍可下载）。</li>
+          <li><b>延迟</b>：模拟编码器/回源延迟，新分片延后可见；调大可制造“新源缺段”。</li>
+          <li><b>断线</b>：模拟源站链路中断，HLS 数据面返回 503；控制面仍可用以便恢复。</li>
+          <li>两个源共享同一节目时间网格，相同序号对应相同节目时间（PDT）。</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 中列：切流操作 -->
+    <section class="col col-switch">
+      <h2 class="section-title">② 切流操作</h2>
+      <div class="panel switch-panel">
+        <div class="stepper">
+          <div class="step" id="step-1"><span class="step-num">1</span>选择目标源</div>
+          <div class="step-arrow">→</div>
+          <div class="step" id="step-2"><span class="step-num">2</span>准备 / 预检</div>
+          <div class="step-arrow">→</div>
+          <div class="step" id="step-3"><span class="step-num">3</span>边界生效</div>
+        </div>
+
+        <div id="target-picker" class="target-picker"></div>
+
+        <div class="switch-actions">
+          <button id="btn-prepare" class="btn btn-primary">准备切换（旧路照常出片）</button>
+          <button id="btn-commit" class="btn btn-success" disabled>确认生效（下一边界）</button>
+          <button id="btn-cancel" class="btn btn-ghost" disabled>取消准备</button>
+        </div>
+
+        <div id="phase-line" class="phase-line"></div>
+        <div id="preflight-box" class="preflight-box"></div>
+        <div id="switch-error" class="error-banner" hidden></div>
+        <div id="switch-ok" class="ok-banner" hidden></div>
+      </div>
+
+      <div class="panel">
+        <h3>切换事件记录</h3>
+        <ul id="event-log" class="event-log"><li class="muted">暂无事件</li></ul>
+      </div>
+    </section>
+
+    <!-- 右列：边缘清单与分片 -->
+    <section class="col col-edge">
+      <h2 class="section-title">③ 边缘 HLS（最近三段）</h2>
+      <div class="panel edge-panel">
+        <div class="edge-url-row">
+          <code id="edge-url">/edge/playlist.m3u8</code>
+          <a class="btn btn-small" href="/edge/playlist.m3u8" target="_blank" rel="noopener">打开 M3U8</a>
+          <button id="btn-copy-url" class="btn btn-small btn-ghost">复制地址</button>
+        </div>
+
+        <div class="player-wrap">
+          <video id="player" controls muted playsinline></video>
+          <div id="player-note" class="player-note">正在加载播放器…</div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="seg-table">
+            <thead>
+              <tr>
+                <th>边缘序号</th><th> discontinuity</th><th>来源</th><th>源序号</th>
+                <th>节目时间 (UTC)</th><th>字节</th><th>SHA256 前12</th><th>操作</th>
+              </tr>
+            </thead>
+            <tbody id="seg-tbody"></tbody>
+          </table>
+        </div>
+
+        <details class="playlist-raw">
+          <summary>查看边缘 M3U8 原文（自动刷新）</summary>
+          <pre id="playlist-text" class="playlist-pre">加载中…</pre>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    FastAPI + Uvicorn · 本地双源 A/B · Docker Compose 编排 · 边缘序号连续 / 内容固定 / 清单留三段 / 源离线仍可下载
+  </footer>
+
+  <div id="toast" class="toast" hidden></div>
+  <script src="/static/app.js"></script>
+</body>
+</html>

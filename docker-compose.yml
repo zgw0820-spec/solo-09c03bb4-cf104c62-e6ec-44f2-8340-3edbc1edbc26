@@ -1,0 +1,95 @@
+# HLS 边缘切流值班台 —— 本地双源 + 边缘 FastAPI 一键编排
+#
+# 启动：
+#   docker compose up --build
+# 网页：http://localhost:8080
+# 边缘清单：http://localhost:8080/edge/playlist.m3u8
+# 源站 A 直连：http://localhost:18081/hls/live.m3u8
+# 源站 B 直连：http://localhost:18082/hls/live.m3u8
+#
+# 源站控制（也可在网页“两路源站”卡片中操作，由边缘同源代理）：
+#   curl -X POST localhost:18081/control/latency  -H 'Content-Type: application/json' -d '{"seconds":3}'
+#   curl -X POST localhost:18081/control/disconnect -H 'Content-Type: application/json' -d '{"disconnected":true}'
+#   curl -X POST localhost:18081/control/produce -H 'Content-Type: application/json' -d '{"enabled":false}'
+
+name: hls-edge-switch
+
+services:
+  source-a:
+    build:
+      context: ./source
+    image: hls-lab-source:latest
+    container_name: hls-lab-source-a
+    restart: unless-stopped
+    environment:
+      SOURCE_ID: a
+      SOURCE_LABEL: "源站 A · 主编码器（检修前旧路）"
+      PROGRAM_BASE: "2026-12-06T00:00:00Z"
+      MEDIA_BACKEND: ffmpeg
+      FFMPEG_BIN: ffmpeg
+      AUDIO_FREQ: "440"
+      PORT: "8000"
+      TZ: Asia/Shanghai
+    ports:
+      - "18081:8000"
+    healthcheck:
+      test: ["CMD", "python", -c, "import urllib.request,sys; r=urllib.request.urlopen('http://127.0.0.1:8000/healthz', timeout=2); sys.exit(0 if r.status==200 else 1)"]
+      interval: 5s
+      timeout: 3s
+      start_period: 8s
+      retries: 12
+
+  source-b:
+    build:
+      context: ./source
+    image: hls-lab-source:latest
+    container_name: hls-lab-source-b
+    restart: unless-stopped
+    environment:
+      SOURCE_ID: b
+      SOURCE_LABEL: "源站 B · 备用编码器（切换新路）"
+      PROGRAM_BASE: "2026-12-06T00:00:00Z"
+      MEDIA_BACKEND: ffmpeg
+      FFMPEG_BIN: ffmpeg
+      AUDIO_FREQ: "660"
+      PORT: "8000"
+      TZ: Asia/Shanghai
+    ports:
+      - "18082:8000"
+    healthcheck:
+      test: ["CMD", "python", -c, "import urllib.request,sys; r=urllib.request.urlopen('http://127.0.0.1:8000/healthz', timeout=2); sys.exit(0 if r.status==200 else 1)"]
+      interval: 5s
+      timeout: 3s
+      start_period: 8s
+      retries: 12
+
+  edge:
+    build:
+      context: ./edge
+    image: hls-lab-edge:latest
+    container_name: hls-lab-edge
+    restart: unless-stopped
+    environment:
+      INITIAL_SOURCE: a
+      SOURCE_A_URL: http://source-a:8000
+      SOURCE_B_URL: http://source-b:8000
+      SOURCE_A_LABEL: "源站 A · 主编码器（检修前旧路）"
+      SOURCE_B_LABEL: "源站 B · 备用编码器（切换新路）"
+      EDGE_DATA_DIR: /data/segments
+      EDGE_PORT: "8000"
+      # 边界处等待目标源同槽位分片的宽限秒数（渲染竞态缓冲）
+      SWITCH_BOUNDARY_GRACE: "1.8"
+      TZ: Asia/Shanghai
+    ports:
+      - "8080:8000"
+    volumes:
+      - edge-segments:/data/segments
+    depends_on:
+      source-a:
+        condition: service_healthy
+      source-b:
+        condition: service_healthy
+
+volumes:
+  edge-segments:
+    name: hls-edge-segments
